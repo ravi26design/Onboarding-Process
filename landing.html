@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platform Workspace — Landing</title>
+<script src="https://unpkg.com/lucide@0.474.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --ink:#2B3674; --green:#39A248; --green-d:#2E8540; --green-soft:#EAF5EC; --blue:#1F4397;
+  /* CTA system: primary=green, secondary=blue-outline */
+  --cta-primary:#1F4397; --cta-primary-h:#18316f;
+  --cta-secondary:#1F4397; --cta-secondary-h:#18316f; --cta-secondary-bd:#c3cfe9;
+  --muted:#5b6472; --muted-2:#6b7280; --faint:#8a909a;
+  --line:#eef0f4; --line-2:#dfe3ea; --bg:#fff; --bg-soft:#f6f8fc; --chip:#f4f7fb;
+  --shadow-card:0 24px 80px rgba(0,0,0,.10);
+  --shadow-float:0 12px 30px -8px rgba(43,54,116,.20);
+  --hover-lift:0 20px 42px -16px rgba(43,54,116,.30);
+  --sans:'Helvetica Neue',Helvetica,'Segoe UI',Roboto,system-ui,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;line-height:1.5;font-size:16px;letter-spacing:.1px;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+i[data-lucide]{display:inline-flex;width:18px;height:18px;flex:0 0 auto}
+svg.lucide{display:block;stroke-width:1.9}
+::selection{background:var(--green-soft);color:var(--ink)}
+.hidden{display:none!important}
+
+/* ── nav ── */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #f0f0f0;height:66px;padding:0 max(24px,calc((100% - 1280px) / 2));display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;cursor:pointer}
+.brand .mk{width:38px;height:38px;background:var(--green);border-radius:10px;display:grid;place-items:center;color:#fff}
+.brand .mk i,.brand .mk svg.lucide{width:20px;height:20px}
+.brand .bt{display:flex;flex-direction:column;line-height:1.05}
+.brand .b1{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.brand .b2{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:1px}
+.navlinks{display:flex;gap:32px;position:absolute;left:50%;transform:translateX(-50%)}
+.navlinks a{font-size:14px;font-weight:500;color:#555;transition:color .15s}
+.navlinks a:hover{color:var(--ink)}
+.navlinks a.on{color:var(--blue);font-weight:700}
+.navcta{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-weight:600;cursor:pointer;white-space:nowrap;border:none;transition:transform .12s,box-shadow .2s,background .2s,border-color .15s}
+.btn i,.btn svg.lucide{width:17px;height:17px}
+.btn:active{transform:translateY(1px)}
+.btn-ghost{padding:9px 22px;border-radius:9px;font-size:14px;background:#fff;color:var(--cta-secondary);border:1px solid var(--cta-secondary-bd)}
+.btn-ghost:hover{background:var(--cta-secondary);color:#fff;border-color:var(--cta-secondary)}
+.btn-solid{padding:10px 22px;border-radius:9px;font-size:14px;background:var(--cta-primary);color:#fff;box-shadow:0 8px 18px -8px rgba(31,67,151,.5)}
+.btn-solid:hover{background:var(--cta-primary-h);transform:translateY(-1px);box-shadow:0 12px 24px -8px rgba(31,67,151,.5)}
+.btn-lg{padding:15px 30px;font-size:15px;border-radius:11px}
+.btn-sec{padding:14px 26px;border-radius:11px;font-size:15px;font-weight:700;background:#fff;color:var(--cta-secondary);border:1px solid var(--cta-secondary-bd)}
+.btn-sec:hover{background:var(--cta-secondary);color:#fff;border-color:var(--cta-secondary);box-shadow:0 8px 18px -8px rgba(31,67,151,.4)}
+
+/* ── hero ── */
+.hero{position:relative;overflow:hidden;min-height:calc(100dvh - 66px);display:flex;align-items:center;padding:28px max(24px,calc((100% - 1280px) / 2)) 44px}
+.hero::before{content:'';position:absolute;top:-140px;right:-120px;width:780px;height:700px;z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(57,162,72,.14),rgba(57,162,72,.04) 56%,transparent 72%)}
+.hero-grid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-d);background:var(--green-soft);border:1px solid #cdebd4;padding:7px 14px 7px 10px;border-radius:999px;margin-bottom:24px}
+.eyebrow .pd{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(57,162,72,.16)}
+h1{font-size:clamp(40px,4.7vw,54px);font-weight:800;letter-spacing:-.035em;line-height:1.07;color:var(--ink);margin-bottom:20px}
+h1 em{font-style:normal;color:var(--green)}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:490px;margin-bottom:34px}
+.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;align-items:center;gap:28px;margin-top:46px;padding-top:28px;border-top:1px solid #eef0f2;flex-wrap:wrap}
+.hstat .hv{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.hstat .hl{font-size:12px;color:var(--faint);font-weight:500;margin-top:3px}
+
+/* reveal */
+.rev{opacity:0;transform:translateY(16px);animation:rise .7s cubic-bezier(.2,.7,.25,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.d1{animation-delay:.05s}.d2{animation-delay:.13s}.d3{animation-delay:.22s}.d4{animation-delay:.31s}.d5{animation-delay:.41s}
+
+/* ── mockup ── */
+.stage{position:relative;min-height:500px}
+.mock{position:relative;z-index:2;width:112%;max-width:800px;background:#fff;border:1px solid #e8e8e8;border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden;display:flex;
+  opacity:0;transform:translateY(26px) scale(.985);animation:rise .9s .3s cubic-bezier(.2,.7,.25,1) forwards}
+.m-side{width:180px;flex:0 0 auto;background:#fff;border-right:1px solid var(--line);padding:16px 12px}
+.m-brand{display:flex;align-items:center;gap:9px;padding:6px 8px 14px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.m-brand .mm{width:26px;height:26px;border-radius:8px;background:var(--ink);display:grid;place-items:center;color:#fff}
+.m-brand .mm i,.m-brand .mm svg.lucide{width:15px;height:15px}
+.m-brand b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.m-nav{display:flex;flex-direction:column;gap:3px}
+.m-nav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:8px;font-size:12.5px;font-weight:600;color:#6b7280}
+.m-nav a i,.m-nav a svg.lucide{width:15px;height:15px}
+.m-nav a.on{background:var(--ink);color:#fff}
+.m-nav a:not(.on):hover{background:#f4f6fb;color:var(--ink)}
+.m-main{flex:1;min-width:0;padding:16px 18px 20px;background:#f7f8fa}
+.m-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.m-search{flex:1;height:34px;border-radius:9px;background:#fff;border:1px solid #ececef;display:flex;align-items:center;gap:8px;padding:0 12px;color:#9aa5bb;font-size:12.5px}
+.m-search i,.m-search svg.lucide{width:14px;height:14px}
+.m-h{font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-bottom:14px}
+.m-cards{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
+.m-card{border:1px solid #ececec;border-radius:11px;padding:11px 13px;background:#fff}
+.m-card .cl{display:flex;align-items:center;justify-content:space-between;color:#6b7280;font-size:11px;font-weight:600}
+.m-card .cl .ci{width:24px;height:24px;border-radius:7px;background:#eef1f9;color:var(--ink);display:grid;place-items:center}
+.m-card .cl .ci i,.m-card .cl .ci svg.lucide{width:13px;height:13px}
+.m-card .cv{font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-top:7px;line-height:1}
+.m-card .cd{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;color:var(--green);margin-top:6px}
+.m-card .cd i,.m-card .cd svg.lucide{width:12px;height:12px}
+.m-chart{border:1px solid #ececec;border-radius:11px;padding:12px 14px;background:#fff}
+.m-chart .ch-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.m-chart .ch-t{font-size:11px;font-weight:800;color:var(--ink)}
+.m-legend{display:flex;gap:12px;font-size:9.5px;font-weight:700;color:#9aa0a6;letter-spacing:.04em}
+.m-legend span{display:inline-flex;align-items:center;gap:5px}
+.m-legend .dsh{width:12px;height:0;border-top:2px solid var(--green)}
+.m-legend .dsh.b{border-top:2px dotted var(--blue)}
+
+/* floating cards */
+.float{position:absolute;z-index:3;background:#fff;border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow-float);padding:12px 15px;display:flex;align-items:center;gap:11px;opacity:0;animation:pop .6s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+.float .ficon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto}
+.float .ficon i,.float .ficon svg.lucide{width:18px;height:18px}
+.float .ft{font-weight:800;font-size:13px;color:var(--ink);line-height:1.2}
+.float .fs{font-size:11.5px;color:var(--muted-2);margin-top:2px}
+.f-approved{top:6px;left:-26px;animation-delay:.75s}
+.f-approved .ficon{background:var(--green-soft);color:var(--green-d)}
+.f-reviewers{top:72px;right:-18px;animation-delay:.9s;padding:11px 16px 11px 12px}
+.f-reviewers .avs{display:flex}
+.f-reviewers .av{width:28px;height:28px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;margin-left:-8px}
+.f-reviewers .av:first-child{margin-left:0}
+.f-reviewers .fr{margin-left:6px}
+.f-reviewers .fr .ft{display:flex;align-items:center;gap:6px}
+.f-reviewers .fr .dotlive{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(57,162,72,.18)}
+.f-uploading{bottom:50px;left:-30px;animation-delay:1.05s;min-width:228px}
+.f-uploading .ficon{background:#eef1f9;color:var(--ink)}
+.f-bar{height:5px;border-radius:3px;background:#EAEEF6;margin-top:7px;overflow:hidden;width:128px}
+.f-bar span{display:block;height:100%;width:62%;background:var(--green);border-radius:3px;animation:load 2.4s ease-in-out infinite}
+@keyframes load{0%{width:22%}50%{width:78%}100%{width:22%}}
+.f-downloads{bottom:18px;right:-14px;animation-delay:1.2s}
+.f-downloads .ficon{background:var(--green-soft);color:var(--green-d)}
+.f-downloads .fbig{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.pulse{animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ── capabilities (reference card style + hover) ── */
+.caps{padding:78px max(24px,calc((100% - 1280px) / 2)) 88px;background:var(--bg-soft)}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#888;text-align:center;margin-bottom:12px}
+.sec-title{font-size:clamp(28px,3.4vw,36px);font-weight:800;letter-spacing:-.03em;color:var(--ink);text-align:center;margin-bottom:12px}
+.sec-sub{font-size:15px;color:#666;text-align:center;max-width:520px;margin:0 auto 52px;line-height:1.6}
+.caps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cap-card{--acc:#1F4397;position:relative;overflow:hidden;padding:28px 24px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(43,54,116,.05);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
+.cap-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.cap-card:hover{--acc:#39A248;transform:translateY(-6px);border-color:var(--acc);box-shadow:var(--hover-lift)}
+.cap-card:hover::before{transform:scaleX(1)}
+.cap-ic{width:48px;height:48px;border-radius:14px;margin-bottom:18px;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 9px 18px -8px var(--acc);transition:background .25s,box-shadow .25s}
+.cap-ic i,.cap-ic svg.lucide{width:22px;height:22px}
+.cap-t{font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin-bottom:8px}
+.cap-d{font-size:13px;color:var(--muted-2);line-height:1.6}
+
+@media(max-width:1140px){
+  .hero{min-height:0;padding-top:48px;padding-bottom:64px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .stage{min-height:460px;display:flex;justify-content:center}
+  .mock{width:100%;max-width:660px}
+  .navlinks{display:none}
+  .caps-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .nav{padding:0 20px}
+  .hero{padding:40px 20px 60px}
+  .lead{font-size:16px}
+  .hero-stats{gap:20px}
+  .hstat .hv{font-size:22px}
+  .caps{padding:56px 20px 64px}
+  .caps-grid{grid-template-columns:1fr}
+  .f-approved{left:-8px}.f-uploading{left:-8px;min-width:200px}.f-downloads{right:-4px}.f-reviewers{right:-4px}
+  .btn-ghost.nav-signin{display:none}
+}
+/* ── auth screens — FULL SCREEN ── */
+.btn-block{width:100%;justify-content:center;height:50px;border-radius:11px;font-size:15px}
+.authpage{display:none;min-height:100vh;background:var(--bg-soft)}
+.authpage.show{display:block}
+
+/* Sign In — full-screen split */
+.authcard{width:100%;min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr}
+.apanel{position:relative;overflow:hidden;padding:64px clamp(32px,5vw,84px);color:#fff;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,#2B3674,#1F4397 62%,#2a56b0)}
+.apanel::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:24px 24px;opacity:.5}
+.apanel::after{content:'';position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(closest-side,rgba(57,162,72,.38),transparent 70%);top:-130px;right:-120px}
+.apanel>*{position:relative;z-index:1}
+.apanel .amk{width:54px;height:54px;border-radius:15px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;margin-bottom:34px}
+.apanel .amk i,.apanel .amk svg.lucide{width:27px;height:27px}
+.apanel h2{font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.15;max-width:540px}
+.apanel p{font-size:16px;opacity:.9;margin-top:16px;line-height:1.6;max-width:450px}
+.apanel .abul{list-style:none;margin-top:32px;display:flex;flex-direction:column;gap:15px}
+.apanel .abul li{display:flex;gap:12px;font-size:15px;opacity:.96;align-items:center}
+.apanel .abul li i,.apanel .abul li svg.lucide{width:22px;height:22px;color:#7ee49a;flex:0 0 auto}
+.aform{padding:56px clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
+.aform-inner{width:100%;max-width:412px;margin:0 auto}
+.aback{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--muted-2);cursor:pointer;margin-bottom:24px}
+.aback:hover{color:var(--ink)}
+.aback i,.aback svg.lucide{width:16px;height:16px}
+.aform h3{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.aform .asub{font-size:15px;color:var(--muted-2);margin-top:8px;margin-bottom:26px}
+.aswitch{text-align:center;font-size:14px;color:var(--muted-2);margin-top:20px}
+.aswitch a{color:var(--blue);font-weight:700;cursor:pointer}
+.aswitch a:hover{text-decoration:underline}
+
+/* Register — full-screen wizard */
+.regcard{width:100%;min-height:100vh;display:flex;flex-direction:column;background:#eef2fa}
+.regbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px clamp(24px,5vw,56px);border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.regbar .mk{width:38px;height:38px}
+.regbar .rclose{width:36px;height:36px}
+.reg-inner{flex:1;width:100%;max-width:880px;margin:0 auto;padding:44px clamp(24px,4vw,32px) 44px}
+.regstepcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px clamp(20px,3vw,34px);box-shadow:0 12px 32px -16px rgba(43,54,116,.18);margin-top:6px}
+.reg-foot{position:sticky;bottom:0;z-index:5;border-top:1px solid var(--line);background:#fff}
+.reg-foot .wnav{max-width:880px;margin:0 auto;padding:10px clamp(24px,4vw,32px);border-top:none;margin-top:0}
+.reg-foot .wnav .btn{height:44px;padding:0 22px;font-size:14px;font-weight:700;border-radius:11px}
+.reg-foot .wnav .btn i,.reg-foot .wnav .btn svg.lucide{width:18px;height:18px}
+.rclose{width:40px;height:40px;border:none;background:#f1f2f5;border-radius:11px;color:#6b7280;cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s}
+.rclose:hover{background:#e6e8ec;color:var(--ink)}
+.rclose i,.rclose svg.lucide{width:19px;height:19px}
+.wbody h4{font-size:20px}
+
+/* ── login (form left · blue panel right) ── */
+#signinScreen.show{height:100dvh;min-height:0;overflow:hidden}
+.lg{height:100dvh;min-height:0;overflow:hidden;display:grid;grid-template-columns:1fr 1.08fr}
+.lg-form{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px clamp(24px,5vw,64px);background:#fff;overflow-y:auto}
+.lg-inner{width:100%;max-width:400px}
+.lg-brand{display:flex;align-items:center;gap:11px;margin-bottom:26px}
+.lg-mk{width:44px;height:44px;border-radius:12px;background:#EAF5EC;border:1px solid #cdebd4;display:grid;place-items:center;color:var(--green)}
+.lg-mk i,.lg-mk svg.lucide{width:23px;height:23px}
+.lg-bt{display:flex;flex-direction:column;line-height:1.08}
+.lg-bt .l1{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.lg-bt .l2{font-size:12px;font-weight:700;color:var(--blue)}
+.lg-h{font-size:clamp(28px,3.2vw,36px);font-weight:800;letter-spacing:-.02em;color:#101828;margin-bottom:8px}
+.lg-sub{font-size:15px;color:var(--muted-2);margin-bottom:22px}
+.lg-field{margin-bottom:15px;position:relative}
+.lg-field>label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:9px}
+.lg-field>label i,.lg-field>label svg.lucide{width:15px;height:15px;color:#9aa5bb}
+.lg-inp{height:52px;background:#F4F6FA;border:1.5px solid transparent;border-radius:12px;display:flex;align-items:center;gap:11px;padding:0 15px;transition:border-color .15s,background .15s,box-shadow .15s;cursor:text}
+.lg-inp:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(31,67,151,.12)}
+.lg-lead{display:flex;color:#8a93a6;flex:0 0 auto}
+.lg-lead i,.lg-lead svg.lucide{width:18px;height:18px}
+.lg-inp input{border:none;background:transparent;outline:none;font-family:var(--sans);font-size:15px;color:var(--ink);width:100%}
+.lg-inp input::placeholder{color:#9aa5bb}
+.lg-eye{margin-left:auto;color:#8a93a6;cursor:pointer;display:flex}
+.lg-eye i,.lg-eye svg.lucide{width:18px;height:18px}
+.lg-select{cursor:pointer}
+.lg-selval{font-size:15px;font-weight:600;color:var(--ink)}
+.lg-select .lg-lead i,.lg-select .lg-lead svg.lucide{color:#7C3AED}
+.lg-chev{margin-left:auto;color:#8a93a6;display:flex}
+.lg-chev i,.lg-chev svg.lucide{width:18px;height:18px;transition:transform .15s}
+.lg-select.open .lg-chev i,.lg-select.open .lg-chev svg.lucide{transform:rotate(180deg)}
+.lg-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -12px rgba(43,54,116,.28);padding:6px;z-index:20;display:none}
+.lg-select.open .lg-menu{display:block}
+.lg-opt{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.lg-opt i,.lg-opt svg.lucide{width:17px;height:17px;color:#7C3AED}
+.lg-opt:hover{background:#f4f6fb}
+.lg-forgot{display:inline-block;font-size:13.5px;font-weight:700;color:var(--blue);cursor:pointer;margin:0 0 18px}
+.lg-forgot:hover{text-decoration:underline}
+.lg-btn{width:100%;height:54px;border-radius:12px;background:var(--cta-primary);color:#fff;font-size:15.5px;font-weight:700;border:none;cursor:pointer;transition:background .15s,transform .1s,box-shadow .2s;box-shadow:0 10px 22px -8px rgba(31,67,151,.5)}
+.lg-btn:hover{background:var(--cta-primary-h);transform:translateY(-1px)}
+.lg-signup{text-align:center;font-size:14px;color:var(--muted-2);margin-top:20px}
+.lg-signup a{color:var(--blue);font-weight:800;cursor:pointer}
+.lg-signup a:hover{text-decoration:underline}
+.lg-panel{position:relative;overflow:hidden;color:#fff;padding:48px clamp(32px,5vw,72px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(150deg,#1a3785 0%,#1F4397 50%,#2551bd 100%)}
+.lg-panel::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1px);background-size:26px 26px;opacity:.5}
+.lg-panel .lg-glow{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.lg-glow.g{width:360px;height:360px;background:radial-gradient(closest-side,rgba(57,162,72,.45),transparent 70%);top:-90px;right:-60px}
+.lg-glow.b{width:340px;height:340px;background:radial-gradient(closest-side,rgba(120,170,255,.32),transparent 70%);bottom:-90px;left:-60px}
+.lg-panel>*{position:relative;z-index:1}
+.lg-panel h2{font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.16;max-width:520px}
+.lgp-sub{font-size:15px;color:#c7d2f2;margin-top:14px;line-height:1.6;max-width:440px}
+.lg-art{position:relative;margin-top:26px;height:274px;max-width:560px}
+.lg-chips{position:absolute;left:0;top:0;display:flex;flex-direction:column;gap:12px;z-index:2}
+.lg-chip{display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:11px;padding:10px 15px;font-size:13.5px;font-weight:600;color:#2B3674;box-shadow:0 12px 26px -12px rgba(8,20,55,.6);width:-moz-fit-content;width:fit-content}
+.lg-chip i,.lg-chip svg.lucide{width:15px;height:15px;color:#1F4397}
+.lg-chip.c2{animation:cfloat 6s ease-in-out infinite}
+.lg-card{position:absolute;right:2%;top:34px;width:300px;background:#fff;border-radius:16px;box-shadow:0 30px 66px -20px rgba(8,20,55,.65);padding:14px;z-index:1;animation:cfloat 7s ease-in-out infinite}
+.pg-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.pg-head .cgd{width:9px;height:9px;border-radius:50%;background:var(--green);flex:0 0 auto}
+.pg-title{font-size:12.5px;font-weight:800;color:var(--ink);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-badge{font-size:9.5px;font-weight:800;color:#2E8540;background:#EAF5EC;border:1px solid #cdebd4;border-radius:20px;padding:2px 9px;opacity:0;animation:pgBadge 6s ease-in-out infinite}
+.pg-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f1f3f8}
+.pg-ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto}
+.pg-ic i,.pg-ic svg.lucide{width:14px;height:14px}
+.pg-ic.b{background:#EEF1FA;color:#1F4397}.pg-ic.g{background:#EAF5EC;color:#2E8540}.pg-ic.p{background:#efeafd;color:#6d3ef0}
+.pg-name{font-size:12px;font-weight:600;color:#3a4660;flex:1;min-width:0}
+.pg-tgl{width:32px;height:18px;border-radius:10px;background:#d7deea;position:relative;flex:0 0 auto;animation:pgTgl 6s ease-in-out infinite}
+.pg-tgl::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.22);animation:pgKnob 6s ease-in-out infinite}
+.pg-row.d2 .pg-tgl,.pg-row.d2 .pg-tgl::after{animation-delay:.55s}
+.pg-row.d3 .pg-tgl,.pg-row.d3 .pg-tgl::after{animation-delay:1.1s}
+.pg-foot{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;font-size:10px;font-weight:700;color:#8a93a6}
+.pg-foot .pg-pval{color:#2E8540}
+.pg-bar{height:6px;border-radius:4px;background:#eceef3;overflow:hidden}
+.pg-bar span{display:block;height:100%;width:8%;background:linear-gradient(90deg,#1F4397,#39A248);border-radius:4px;animation:pgBar 6s ease-in-out infinite}
+@keyframes cfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pgTgl{0%,14%{background:#d7deea}22%,92%{background:#39A248}100%{background:#d7deea}}
+@keyframes pgKnob{0%,14%{left:2px}22%,92%{left:16px}100%{left:2px}}
+@keyframes pgBar{0%,8%{width:10%}30%{width:42%}55%{width:74%}80%,92%{width:100%}100%{width:10%}}
+@keyframes pgBadge{0%,52%{opacity:0;transform:scale(.9)}64%,94%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
+@media(max-width:860px){.lg{grid-template-columns:1fr}.lg-panel{display:none}.lg-form{min-height:100vh}}
+
+/* ── welcome / registration success ── */
+.welcome{min-height:100dvh;background:var(--bg-soft);display:flex;flex-direction:column}
+.wc-top{background:#fff;border-bottom:1px solid var(--line-2);padding:15px clamp(24px,5vw,48px);display:flex;align-items:center}
+.wc-logo{display:flex;align-items:center;gap:14px}
+.wc-mk{width:48px;height:48px;border-radius:12px;background:#2B3674;color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.wc-mk i,.wc-mk svg.lucide{width:24px;height:24px}
+.wc-lt .t1{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.wc-lt .t2{font-size:13px;color:var(--muted-2);margin-top:2px}
+.wc-body{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:46px clamp(24px,5vw,32px) 60px;text-align:center}
+.wc-badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#2E8540;background:#EAF5EC;border:1px solid #9fdcb0;border-radius:9px;padding:9px 18px;margin-bottom:24px}
+.wc-h{font-size:clamp(24px,3vw,30px);font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-bottom:14px}
+.wc-sub{font-size:16px;color:var(--muted);line-height:1.6;max-width:640px;margin:0 auto 40px}
+.wc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left;margin-bottom:24px}
+.wc-card{--acc:#1F4397;position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 28px;cursor:pointer;box-shadow:0 2px 10px rgba(43,54,116,.05);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
+.wc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.wc-card:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:var(--hover-lift)}
+.wc-card:hover::before{transform:scaleX(1)}
+.wc-card.on{border-color:var(--acc);box-shadow:0 10px 26px -14px rgba(43,54,116,.24)}
+.wc-card.on::before{transform:scaleX(1)}
+.wc-ic{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;color:#fff;margin-bottom:22px}
+.wc-ic i,.wc-ic svg.lucide{width:26px;height:26px}
+.wc-ic.dark{background:#101828}.wc-ic.blue{background:#1F4397}
+.wc-ct{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:10px}
+.wc-cd{font-size:14px;color:var(--muted-2);line-height:1.6;margin-bottom:22px}
+.wc-link{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--ink)}
+.wc-link i,.wc-link svg.lucide{width:17px;height:17px;transition:transform .2s}
+.wc-card:hover .wc-link{color:var(--green-d)}
+.wc-card:hover .wc-link i{transform:translateX(4px)}
+.wc-help{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;text-align:left;box-shadow:0 2px 10px rgba(43,54,116,.05)}
+.wc-ht{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.wc-hd{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:18px}
+.wc-hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.wc-hbtns .btn{height:46px}
+.onb-page{min-height:100dvh;background:#eef2fa;padding:36px clamp(20px,5vw,40px) 60px}
+.onb-inner{width:100%;margin:0 auto}
+.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(20,30,66,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:32px 20px;overflow-y:auto}
+.modal-overlay.show{display:flex}
+.modal{position:relative;width:100%;max-width:820px;margin:auto;background:#fff;border-radius:20px;box-shadow:0 40px 100px -20px rgba(20,24,46,.5);padding:34px 36px;animation:modalIn .25s cubic-bezier(.2,.8,.3,1)}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.modal-x{position:absolute;top:20px;right:20px;width:40px;height:40px;border:none;background:#f1f2f5;border-radius:11px;color:#6b7280;cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s}
+.modal-x:hover{background:#e6e8ec;color:var(--ink)}
+.modal-x i,.modal-x svg.lucide{width:20px;height:20px}
+.modal .wcp-h{margin-right:46px}
+.mp-loc{display:flex;align-items:center;gap:8px}
+.mp-pin{color:#8a93a6;display:flex;flex:0 0 auto}
+.mp-pin i,.mp-pin svg.lucide{width:16px;height:16px}
+.mp-loc input{flex:1;height:46px;background:#F4F6FA;border:1.5px solid transparent;border-radius:12px;padding:0 14px;font-family:var(--sans);font-size:14px;color:var(--ink);outline:none;transition:border-color .15s,background .15s,box-shadow .15s}
+.mp-loc input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(31,67,151,.12)}
+.mp-loc input::placeholder{color:#9aa5bb}
+.mp-rm{color:#E11D48;cursor:pointer;display:flex;flex:0 0 auto;padding:6px}
+.mp-rm i,.mp-rm svg.lucide{width:16px;height:16px}
+.btn:disabled{background:#dfe3ea!important;color:#9aa5bb!important;box-shadow:none!important;cursor:not-allowed;transform:none!important;border-color:#dfe3ea!important}
+.mapped{position:relative;background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.mapped .mp-x{position:absolute;top:14px;right:16px;color:#E11D48;cursor:pointer;display:flex}
+.mapped .mp-x i,.mapped .mp-x svg.lucide{width:18px;height:18px}
+.mapped .mn{font-size:15px;font-weight:800;color:var(--ink)}
+.mapped .mc{font-size:13px;color:var(--muted-2);margin-top:2px}
+.mapped .mrow{display:flex;gap:28px;margin-top:12px;font-size:13px;color:var(--muted-2);flex-wrap:wrap}
+.mapped .mrow b{color:var(--ink);font-weight:700}
+.io-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 16px}
+.io-tab{padding:13px;border:1.5px solid var(--line-2);border-radius:11px;background:#fff;color:var(--ink);font-family:var(--sans);font-weight:700;font-size:14px;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.io-tab:hover{border-color:#c2cde6}
+.io-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.io-search{display:flex;align-items:center;gap:10px;height:46px;background:#F4F6FA;border:1.5px solid transparent;border-radius:12px;padding:0 14px;margin-bottom:12px}
+.io-search:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(31,67,151,.12)}
+.io-search i,.io-search svg.lucide{width:17px;height:17px;color:#8a93a6;flex:0 0 auto}
+.io-search input{border:none;background:transparent;outline:none;font:inherit;font-size:14px;width:100%;color:var(--ink)}
+.io-search input::placeholder{color:#9aa5bb}
+.io-list{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto}
+.io-org{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line-2);border-radius:11px;background:#fff;cursor:pointer;transition:border-color .12s,background .12s}
+.io-org:hover{border-color:#c2cde6;background:#F7F9FE}
+.io-org.on{border-color:var(--blue);background:#F5F8FF}
+.io-ck{width:20px;height:20px;border:1.5px solid #bcc6da;border-radius:6px;background:#fff;position:relative;flex:0 0 auto}
+.io-org.on .io-ck{background:var(--blue);border-color:var(--blue)}
+.io-org.on .io-ck::after{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.io-on{font-size:14px;font-weight:700;color:var(--ink)}
+.io-oe{font-size:12.5px;color:var(--muted-2);margin-top:2px}
+.io-empty{padding:20px;text-align:center;color:var(--muted-2);font-size:13px}
+/* create / join sub-panels */
+.wc-panel{max-width:880px;margin:0 auto 26px;text-align:left}
+.wc-panel.join{max-width:1020px}
+.wc-back{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--muted-2);background:none;border:none;cursor:pointer;margin-bottom:18px}
+.wc-back:hover{color:var(--ink)}
+.wc-back i,.wc-back svg.lucide{width:16px;height:16px}
+.wc-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 2px 10px rgba(43,54,116,.05);margin-bottom:20px}
+.wcp-h{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin-bottom:10px}
+.wcp-p{font-size:14.5px;color:var(--muted);line-height:1.6;margin-bottom:22px}
+.wc-steps{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.wc-step{display:flex;gap:14px;align-items:flex-start;background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.wc-step .num{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;flex:0 0 auto}
+.wc-step h4{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:3px}
+.wc-step p{font-size:13px;color:var(--muted-2);line-height:1.5}
+.wc-search{display:flex;align-items:center;gap:11px;height:50px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:0 16px;box-shadow:0 2px 10px rgba(43,54,116,.05);transition:border-color .15s,background .15s,box-shadow .15s}
+.wc-search:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(31,67,151,.12)}
+.wc-search i,.wc-search svg.lucide{width:18px;height:18px;color:#8a93a6;flex:0 0 auto}
+.wc-search input{border:none;background:transparent;outline:none;font:inherit;font-size:14px;color:var(--ink);width:100%}
+.wc-search input::placeholder{color:#9aa5bb}
+.wc-pgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pp-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(43,54,116,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
+.pp-card:hover{transform:translateY(-4px);border-color:#cfdcfa;box-shadow:var(--hover-lift)}
+.pp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.pp-pub{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--blue);background:#EAF1FE;border:1px solid #cfdcfa;border-radius:7px;padding:4px 9px}
+.pp-pub i,.pp-pub svg.lucide{width:13px;height:13px}
+.pp-cat{font-size:11px;font-weight:700;color:#5b6b86;background:#EEF1F6;border:1px solid var(--line);border-radius:7px;padding:4px 9px}
+.pp-name{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.pp-desc{font-size:13px;color:var(--muted-2);line-height:1.55;margin-bottom:14px}
+.pp-meta{display:flex;gap:16px;font-size:12.5px;color:var(--muted-2);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.pp-meta .m{display:flex;align-items:center;gap:6px}.pp-meta .m i,.pp-meta .m svg.lucide{width:14px;height:14px}
+.pp-plabel{font-size:12px;font-weight:700;color:#3a4660;margin-bottom:8px}
+.pp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.pp-tag{font-size:11.5px;font-weight:600;color:#5b6b86;background:#EEF1F6;border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+.pp-join{width:100%;height:44px}
+.wc-empty{text-align:center;padding:48px 24px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:20px}
+.wc-empty i,.wc-empty svg.lucide{width:44px;height:44px;color:#c2c8d4;margin:0 auto 14px}
+.wc-empty h4{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.wc-empty p{font-size:14px;color:var(--muted-2)}
+/* create-program onboarding wizard */
+.inp.tall{height:auto;min-height:90px;align-items:flex-start;padding:12px 14px}
+.inp textarea{border:none;background:transparent;outline:none;font:inherit;color:inherit;width:100%;resize:none}
+.vis-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.vis-card{border:2px solid var(--line-2);border-radius:12px;padding:18px;cursor:pointer;transition:.12s;background:#fff}
+.vis-card:hover{border-color:#c2cde6}
+.vis-card.on{border-color:var(--blue);background:#F5F8FF}
+.vis-card .vh{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:800;color:var(--ink);font-size:15px}
+.vis-card .vh i,.vis-card .vh svg.lucide{width:20px;height:20px;color:var(--blue)}
+.vis-card p{font-size:12.5px;color:var(--muted-2);line-height:1.5}
+.avail-box{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:18px}
+.avail-box .al{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:12px}
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prod-pick{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--line-2);border-radius:11px;padding:12px 14px;cursor:pointer;background:#fff;transition:.12s}
+.prod-pick:hover{border-color:var(--blue);background:#F7F9FE}
+.prod-pick.on{border-color:var(--blue);background:#F5F8FF}
+.prod-pick .pn{font-size:13.5px;font-weight:700;color:var(--ink)}
+.prod-pick .pc{font-size:12px;color:var(--muted-2);margin-top:2px}
+.prod-pick .pk{width:24px;height:24px;border-radius:7px;background:#EEF1FA;color:var(--blue);display:grid;place-items:center;flex:0 0 auto}
+.prod-pick.on .pk{background:var(--blue);color:#fff}
+.prod-pick .pk i,.prod-pick .pk svg.lucide{width:14px;height:14px}
+.cp-note{background:#EAF1FE;border:1px solid #cfdcfa;border-radius:12px;padding:14px 16px;font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:16px}
+.sum-box{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.sum-box .sl{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:10px}
+.sum-row{display:flex;gap:8px;font-size:13px;color:var(--muted-2);padding:5px 0}
+.sum-row b{color:var(--ink);font-weight:700}
+.mou-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:8px;box-shadow:0 2px 8px rgba(43,54,116,.05)}
+.mou-box .mh{font-weight:800;color:var(--ink);font-size:14px;margin-bottom:8px}
+.mou-box p{font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+.cp-orow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+.cp-orow .on1{font-weight:700;color:var(--ink);font-size:14px}
+.cp-orow .oe{font-size:12px;color:var(--muted-2);margin-top:2px}
+.cp-orow .rowrm{color:#E11D48;font-weight:700;font-size:13px;cursor:pointer}
+.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:7px;font-family:var(--sans);font-weight:600;font-size:12px;background:#EEF1F6;color:#5b6b86;border:1px solid var(--line)}
+.tag.blue{background:#EAF1FE;color:var(--blue);border-color:#d3e0fb}
+/* join-program detail */
+.jp-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 2px 10px rgba(43,54,116,.05);margin-bottom:20px}
+.jp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+.jp-h-left{display:flex;gap:14px;align-items:flex-start}
+.jp-globe{width:48px;height:48px;border-radius:12px;background:#EAF1FE;color:var(--blue);display:grid;place-items:center;flex:0 0 auto}
+.jp-globe i,.jp-globe svg.lucide{width:24px;height:24px}
+.jp-head h2{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin-bottom:6px}
+.jp-head .jp-desc{font-size:14px;color:var(--muted);line-height:1.55}
+.jp-pub{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--blue);background:#EAF1FE;border:1px solid #cfdcfa;border-radius:7px;padding:5px 11px;white-space:nowrap;flex:0 0 auto}
+.jp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.jp-lbl{font-size:12.5px;color:var(--muted-2);margin-bottom:7px}
+.jp-v{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--ink)}
+.jp-v i,.jp-v svg.lucide{width:15px;height:15px;color:var(--muted-2)}
+.jp-sec{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.jp-sec.last{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.jp-sec h3{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:12px}
+.jp-chips{display:flex;flex-wrap:wrap;gap:10px}
+.jp-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;background:var(--bg-soft);border:1px solid var(--line-2);border-radius:10px;font-size:13px;font-weight:600;color:var(--ink)}
+.jp-chip i,.jp-chip svg.lucide{width:15px;height:15px;color:var(--muted-2)}
+.jp-member{display:flex;align-items:center;gap:8px;font-size:14px;color:#3a4660;padding:5px 0}
+.jp-member i,.jp-member svg.lucide{width:15px;height:15px;color:var(--muted-2)}
+.jp-more{font-size:13px;color:var(--muted-2);padding-top:4px}
+.jp-ct{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:12px}
+.jp-cp{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:22px}
+.jp-next{background:#EAF1FE;border:1px solid #cfdcfa;border-radius:14px;padding:20px 22px;margin-bottom:24px}
+.jp-next h4{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:12px}
+.jp-ni{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:#3a4660;line-height:1.5;padding:4px 0}
+.jp-ni i,.jp-ni svg.lucide{width:17px;height:17px;color:var(--blue);flex:0 0 auto;margin-top:1px}
+.jp-btns{display:flex;gap:14px}
+.jp-btns .btn{flex:1;height:52px}
+.jp-spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:jpspin .7s linear infinite}
+@keyframes jpspin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.wc-grid,.wc-pgrid,.vis-grid,.prod-grid{grid-template-columns:1fr}.jp-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.lg-chip.c2,.lg-card,.pg-tgl,.pg-tgl::after,.pg-badge,.pg-bar span{animation:none}.pg-tgl{background:#39A248}.pg-tgl::after{left:16px}.pg-badge{opacity:1}.pg-bar span{width:100%}}
+
+/* form controls */
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}
+.field label{font-size:13px;font-weight:700;color:var(--ink)}
+.field label .req{color:#E11D48}
+.inp{height:46px;background:#f7f8fb;border:1px solid #dfe3ea;border-radius:11px;padding:0 14px;font-family:var(--sans);font-size:14px;color:var(--ink);width:100%;display:flex;align-items:center;gap:9px;transition:border-color .15s,box-shadow .15s,background .15s}
+.inp:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,67,151,.14);background:#fff}
+.inp input,.inp select{border:none;background:transparent;outline:none;font:inherit;color:inherit;width:100%}
+.inp input::placeholder{color:#9aa5bb}
+.inp i[data-lucide],.inp svg.lucide{width:17px;height:17px;color:#8a909a;flex:0 0 auto}
+.inp select{appearance:none;-webkit-appearance:none;cursor:pointer}
+.selw{position:relative}
+.selw .cv{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#8a909a;pointer-events:none;display:flex}
+.selw .cv i,.selw .cv svg.lucide{width:16px;height:16px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chk{display:flex;gap:11px;align-items:flex-start;font-size:13px;color:var(--muted-2);margin-bottom:14px;cursor:pointer;line-height:1.5}
+.chk b{color:var(--ink)}
+.cbox{width:20px;height:20px;border:1.5px solid #bcc6da;border-radius:6px;background:#fff;position:relative;flex:0 0 auto;margin-top:1px;cursor:pointer;transition:.12s}
+.cbox.on{background:var(--green);border-color:var(--green)}
+.cbox.on::after{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.termsbox{background:#f7f8fb;border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-height:200px;overflow:auto;margin-bottom:16px;font-size:12.5px;color:var(--muted-2);line-height:1.7}
+.termsbox b{color:var(--ink)}
+.termsbox .tb-h{font-weight:800;font-size:14px;color:var(--ink);margin-bottom:10px}
+/* register: subsection + divider + helper */
+.regsub{font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin:4px 0 14px}
+.regdiv{border:none;border-top:1px solid var(--line);margin:10px 0 18px}
+.fhelp{display:block;font-size:12px;color:var(--muted-2);margin-top:6px}
+/* register: info boxes */
+.infobox{border-radius:12px;padding:16px 18px;margin-top:6px}
+.infobox .ib-head{display:flex;align-items:flex-start;gap:9px;font-size:14px;font-weight:800;margin-bottom:9px;line-height:1.4}
+.infobox .ib-head i,.infobox .ib-head svg.lucide{width:18px;height:18px;flex:0 0 auto;margin-top:1px}
+.infobox .ib-head span{font-weight:500}.infobox .ib-head b{font-weight:800}
+.infobox .ib-list{list-style:none;margin:0;padding-left:26px;display:flex;flex-direction:column;gap:7px}
+.infobox .ib-list li{position:relative;font-size:13px;line-height:1.5}
+.infobox .ib-list li::before{content:'';position:absolute;left:-14px;top:7px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+.ib-blue{background:#EAF1FE;border:1px solid #cfdcfa;color:#23449b}.ib-blue .ib-head{color:#1F4397}
+.ib-amber{background:#FFFBEB;border:1px solid #F5E3A3;color:#7a5a12}.ib-amber .ib-head{color:#B26A00}
+/* register: privacy summary + note */
+.policybox{background:#f7f8fb;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.policybox .pb-h{font-weight:800;font-size:14px;color:var(--ink);margin-bottom:10px}
+.policybox .pb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.policybox .pb-list li{position:relative;padding-left:16px;font-size:13px;color:var(--muted-2);line-height:1.5}
+.policybox .pb-list li::before{content:'•';position:absolute;left:2px;top:-1px;color:#9aa5bb}
+.notebox{background:#EAF1FE;border:1px solid #cfdcfa;border-radius:12px;padding:14px 16px;font-size:13px;color:#23449b;line-height:1.6;margin-top:6px}
+.notebox b{color:#1F4397;font-weight:800}
+
+/* stepper */
+.wsteps{display:flex;align-items:center;margin:2px 0 22px}
+.wstep{display:flex;flex-direction:column;align-items:center;flex:0 0 auto;text-align:center}
+.wdot{width:40px;height:40px;border-radius:50%;border:2px solid #E3E8F1;background:#EAEEF6;display:grid;place-items:center;color:#9aa0a6;transition:.15s;box-sizing:border-box}
+.wdot i,.wdot svg.lucide{width:18px;height:18px}
+.wstep.active .wdot{background:var(--blue);border-color:var(--blue);color:#fff}
+.wstep.done .wdot{background:var(--green);border-color:var(--green);color:#fff}
+.wbar{height:2px;flex:1;background:#e2e8f0;margin:0 6px 20px}
+.wbar.done{background:var(--green)}
+.wlabel{font-size:11px;font-weight:700;color:#9aa0a6;margin-top:7px;white-space:nowrap}
+.wstep.active .wlabel{color:var(--ink)}
+.wbody{display:none}.wbody.show{display:block}
+.wbody h4{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
+.wbody .wsub{font-size:13px;color:var(--muted-2);margin-bottom:18px}
+.wnav{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.wcount{font-size:13px;font-weight:700;color:#9aa0a6}
+@media(max-width:860px){.authcard{grid-template-columns:1fr}.apanel{display:none}.aform{min-height:100vh}.frow{grid-template-columns:1fr}.wlabel{display:none}.reg-inner{padding:32px 20px}}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.16,.84,.44,1),transform .7s cubic-bezier(.16,.84,.44,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ── benefits (green top-bar lift) ── */
+.benefits{padding:78px max(24px,calc((100% - 1280px) / 2)) 84px;background:#fff}
+.ben-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ben-card{--acc:#39A248;position:relative;overflow:hidden;padding:26px 24px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 8px rgba(43,54,116,.06);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
+.ben-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.ben-card:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:var(--hover-lift)}
+.ben-card:hover::before{transform:scaleX(1)}
+.ben-ic{width:46px;height:46px;border-radius:13px;margin-bottom:16px;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 9px 18px -8px var(--acc)}
+.ben-ic i,.ben-ic svg.lucide{width:21px;height:21px}
+.ben-t{font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin-bottom:8px}
+.ben-d{font-size:13px;color:var(--muted-2);line-height:1.6}
+
+/* ── roles (blue → green hover, access pill + meter) ── */
+.roles{padding:78px max(24px,calc((100% - 1280px) / 2)) 88px;background:var(--bg-soft)}
+.roles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.role-card{--role:#1F4397;position:relative;overflow:hidden;text-align:left;padding:28px 22px 22px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(43,54,116,.05);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
+.role-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--role);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.role-card:hover{transform:translateY(-6px);border-color:var(--green);box-shadow:var(--hover-lift)}
+.role-card:hover::before{transform:scaleX(1);background:var(--green)}
+.role-card:hover .role-av{background:var(--green);box-shadow:0 9px 18px -8px var(--green)}
+.role-av{width:52px;height:52px;border-radius:15px;margin-bottom:16px;background:var(--role);color:#fff;display:grid;place-items:center;box-shadow:0 9px 18px -8px var(--role);transition:background .25s,box-shadow .25s}
+.role-av i,.role-av svg.lucide{width:24px;height:24px}
+.role-name{font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin-bottom:10px}
+.role-access{display:inline-flex;align-items:center;gap:6px;margin-bottom:13px;font-size:11px;font-weight:700;color:var(--role);background:#eaeffb;padding:4px 11px;border-radius:20px}
+.role-access::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--role)}
+.role-desc{font-size:13px;color:var(--muted-2);line-height:1.65;margin-bottom:20px}
+.role-meter{display:flex;align-items:center;gap:5px}
+.role-meter i{height:5px;flex:1;border-radius:3px;background:#eceef2}
+.role-meter i.on{background:var(--role)}
+.role-level{display:block;margin-top:9px;font-size:10px;font-weight:700;color:#9aa0a6;letter-spacing:.06em;text-transform:uppercase}
+
+/* ── cta band ── */
+.cta-band{padding:82px max(24px,calc((100% - 1280px) / 2));background:var(--ink);text-align:center}
+.cta-band h2{font-size:clamp(28px,3.4vw,36px);font-weight:800;letter-spacing:-.03em;color:#fff;margin-bottom:12px}
+.cta-band p{font-size:15px;color:#c5cbe8;margin-bottom:34px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.6}
+.cta-white{padding:15px 40px;border-radius:11px;font-size:15px;font-weight:700;background:#fff;color:var(--cta-primary);border:none;cursor:pointer;box-shadow:0 10px 26px -10px rgba(0,0,0,.4);display:inline-flex;align-items:center;gap:8px;transition:transform .12s,background .15s}
+.cta-white:hover{background:#eef1f8;transform:translateY(-2px)}
+.cta-white i,.cta-white svg.lucide{width:18px;height:18px}
+
+/* ── footer ── */
+.footer{padding:26px max(24px,calc((100% - 1280px) / 2));background:var(--ink);border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.footer .fl{display:flex;align-items:center;gap:10px;font-size:13px;color:#c5cbe8}
+.footer .fm{width:28px;height:28px;border-radius:8px;background:var(--green);display:grid;place-items:center;color:#fff}
+.footer .fm i,.footer .fm svg.lucide{width:15px;height:15px}
+.footer .fr{display:flex;gap:22px;font-size:13px}
+.footer .fr a{color:#c5cbe8}.footer .fr a:hover{color:#fff}
+
+@media(max-width:1140px){.ben-grid{grid-template-columns:1fr 1fr}.roles-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.ben-grid,.roles-grid{grid-template-columns:1fr}.benefits,.roles{padding-top:56px;padding-bottom:64px}.footer{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<div id="landingScreen">
+<header class="nav">
+  <div class="brand">
+    <span class="mk"><i data-lucide="folder-kanban"></i></span>
+    <span class="bt"><span class="b1">Platform Workspace</span></span>
+  </div>
+  <div class="navcta">
+    <button class="btn btn-ghost nav-signin" data-go="signin">Sign In</button>
+    <button class="btn btn-solid" data-go="register">Get Started <i data-lucide="arrow-right"></i></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 class="rev d2">The smarter way to run <em>collaborative programs</em></h1>
+      <p class="lead rev d3">A purpose-built platform for field organisations — create programs, activate products, and collaborate securely across teams and geographies.</p>
+      <div class="actions rev d4">
+        <button class="btn btn-solid btn-lg" data-go="register">Register Your Organization <i data-lucide="arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="stage">
+        <div class="mock">
+          <aside class="m-side">
+            <div class="m-brand"><span class="mm"><i data-lucide="layout-grid"></i></span><b>Platform</b></div>
+            <nav class="m-nav">
+              <a class="on"><i data-lucide="house"></i>Home</a>
+              <a><i data-lucide="layers"></i>Programs</a>
+              <a><i data-lucide="package"></i>Products</a>
+              <a><i data-lucide="cpu"></i>Services</a>
+              <a><i data-lucide="users"></i>Users</a>
+              <a><i data-lucide="trending-up"></i>Reports</a>
+              <a><i data-lucide="settings"></i>Settings</a>
+            </nav>
+          </aside>
+          <div class="m-main">
+            <div class="m-top"><div class="m-search"><i data-lucide="search"></i>Search programs, products…</div></div>
+            <div class="m-h">Organization Overview</div>
+            <div class="m-cards">
+              <div class="m-card"><div class="cl">Active Products <span class="ci"><i data-lucide="package"></i></span></div><div class="cv">5</div><div class="cd"><i data-lucide="trending-up"></i>+8%</div></div>
+              <div class="m-card"><div class="cl">Active Programs <span class="ci"><i data-lucide="layers"></i></span></div><div class="cv">3</div><div class="cd"><i data-lucide="trending-up"></i>+3</div></div>
+              <div class="m-card"><div class="cl">Total Users <span class="ci"><i data-lucide="users"></i></span></div><div class="cv">42</div><div class="cd"><i data-lucide="trending-up"></i>+3</div></div>
+              <div class="m-card"><div class="cl">Services Enabled <span class="ci"><i data-lucide="cpu"></i></span></div><div class="cv">4</div><div class="cd"><i data-lucide="trending-up"></i>81%</div></div>
+            </div>
+            <div class="m-chart">
+              <div class="ch-top"><span class="ch-t">Program Activity</span><span class="m-legend"><span><span class="dsh"></span>ACTIVE</span><span><span class="dsh b"></span>JOINED</span></span></div>
+              <svg viewBox="0 0 460 90" width="100%" height="90" preserveAspectRatio="none">
+                <defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(57,162,72,.16)"/><stop offset="1" stop-color="rgba(57,162,72,0)"/></linearGradient></defs>
+                <path d="M8 66 L92 54 L176 60 L260 32 L344 38 L452 24 L452 90 L8 90 Z" fill="url(#gg)"/>
+                <polyline points="8,66 92,54 176,60 260,32 344,38 452,24" fill="none" stroke="#39A248" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="8,78 92,74 176,68 260,70 344,62 452,58" fill="none" stroke="#1F4397" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+                <circle cx="260" cy="32" r="3.5" fill="#39A248"/><circle cx="452" cy="24" r="3.5" fill="#39A248"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="float f-approved pulse">
+          <span class="ficon"><i data-lucide="check"></i></span>
+          <div><div class="ft">Program Created</div><div class="fs">Q1 Research Initiative</div></div>
+        </div>
+        <div class="float f-reviewers">
+          <div class="avs">
+            <span class="av" style="background:#1F4397">AK</span>
+            <span class="av" style="background:#39A248">RS</span>
+            <span class="av" style="background:#2B3674">PM</span>
+            <span class="av" style="background:#8894ac">+2</span>
+          </div>
+          <div class="fr"><div class="ft">5 admins <span class="dotlive"></span></div><div class="fs">active now</div></div>
+        </div>
+        <div class="float f-uploading pulse">
+          <span class="ficon"><i data-lucide="upload"></i></span>
+          <div><div class="ft">Activating…</div><div class="fs">VI Mapping</div><div class="f-bar"><span></span></div></div>
+        </div>
+        <div class="float f-downloads">
+          <span class="ficon"><i data-lucide="trending-up"></i></span>
+          <div><div class="fbig">+15% Activity</div><div class="fs">this month</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="caps">
+  <div class="sec-label">Capabilities</div>
+  <h2 class="sec-title">Everything you need to collaborate</h2>
+  <p class="sec-sub">A unified platform to run programs, activate products, and govern access — with automated MoU management built in.</p>
+  <div class="caps-grid">
+    <div class="cap-card"><span class="cap-ic"><i data-lucide="layers"></i></span><div class="cap-t">Program Management</div><p class="cap-d">Create public or private programs, invite organizations, and manage product assignments with automated workflows.</p></div>
+    <div class="cap-card"><span class="cap-ic"><i data-lucide="file-check"></i></span><div class="cap-t">MoU Automation</div><p class="cap-d">Generate, track, and renew MoUs automatically. Request amendments, add products, or extend agreements with ease.</p></div>
+    <div class="cap-card"><span class="cap-ic"><i data-lucide="code-xml"></i></span><div class="cap-t">API Services</div><p class="cap-d">Access powerful APIs for custom integrations. Separate MoUs for services ensure clear governance and compliance.</p></div>
+    <div class="cap-card"><span class="cap-ic"><i data-lucide="shield"></i></span><div class="cap-t">Role-Based Access</div><p class="cap-d">Admin and user roles with granular permissions. Secure access control across programs, products, and services.</p></div>
+    <div class="cap-card"><span class="cap-ic"><i data-lucide="building-2"></i></span><div class="cap-t">Multi-Organization</div><p class="cap-d">Collaborate with multiple organizations in shared programs. Invite existing partners or onboard new ones.</p></div>
+    <div class="cap-card"><span class="cap-ic"><i data-lucide="shield-check"></i></span><div class="cap-t">Compliance Ready</div><p class="cap-d">Built-in terms and conditions, mandatory declarations, and audit trails for complete compliance management.</p></div>
+  </div>
+</section>
+
+<section class="benefits reveal">
+  <div class="sec-label">Benefits</div>
+  <h2 class="sec-title">Why organizations choose Platform Workspace</h2>
+  <p class="sec-sub">Built for field organisations that run programs across teams, partners, and geographies.</p>
+  <div class="ben-grid">
+    <div class="ben-card"><span class="ben-ic"><i data-lucide="file-check"></i></span><div class="ben-t">Automated MoU</div><p class="ben-d">Generate, sign, and renew Memoranda of Understanding automatically — no manual paperwork or chasing signatures.</p></div>
+    <div class="ben-card"><span class="ben-ic"><i data-lucide="arrow-left-right"></i></span><div class="ben-t">Bidirectional Mapping</div><p class="ben-d">Programs map to your organization automatically, keeping products, members, and access in sync both ways.</p></div>
+    <div class="ben-card"><span class="ben-ic"><i data-lucide="map-pin"></i></span><div class="ben-t">Purpose &amp; Location Tracking</div><p class="ben-d">Every product activation records its purpose and geographic coverage for full transparency and reporting.</p></div>
+    <div class="ben-card"><span class="ben-ic"><i data-lucide="building-2"></i></span><div class="ben-t">Cross-Org Collaboration</div><p class="ben-d">Invite partner organizations into shared programs and work together securely under governed agreements.</p></div>
+    <div class="ben-card"><span class="ben-ic"><i data-lucide="shield"></i></span><div class="ben-t">Granular Roles</div><p class="ben-d">Admin, Program Manager, and Member roles with precise permissions across every module and workflow.</p></div>
+    <div class="ben-card"><span class="ben-ic"><i data-lucide="history"></i></span><div class="ben-t">Audit-Ready</div><p class="ben-d">Complete audit trails, mandatory declarations, and versioned MoUs keep your organization compliant at all times.</p></div>
+  </div>
+</section>
+
+<section class="roles reveal">
+  <div class="sec-label">Who it's for</div>
+  <h2 class="sec-title">Built for every stakeholder</h2>
+  <p class="sec-sub">Role-based access gives each person exactly what they need — nothing more, nothing less.</p>
+  <div class="roles-grid">
+    <div class="role-card"><span class="role-av"><i data-lucide="user"></i></span><div class="role-name">Member</div><span class="role-access">Read / Use</span><p class="role-desc">Access assigned programs and use activated products within their scope.</p><div class="role-meter"><i class="on"></i><i></i><i></i><i></i></div><span class="role-level">Standard access</span></div>
+    <div class="role-card"><span class="role-av"><i data-lucide="layers"></i></span><div class="role-name">Program Manager</div><span class="role-access">Manage</span><p class="role-desc">Run programs, map products with purpose &amp; location, and coordinate members.</p><div class="role-meter"><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="role-level">Elevated access</span></div>
+    <div class="role-card"><span class="role-av"><i data-lucide="shield"></i></span><div class="role-name">Org Admin</div><span class="role-access">Full org</span><p class="role-desc">Create programs, activate products, invite users, and manage all MoUs.</p><div class="role-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span class="role-level">Administrator</span></div>
+    <div class="role-card"><span class="role-av"><i data-lucide="building-2"></i></span><div class="role-name">Super Admin</div><span class="role-access">Platform</span><p class="role-desc">Platform-wide oversight, organization onboarding, and global program mapping.</p><div class="role-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="role-level">Platform-wide</span></div>
+  </div>
+</section>
+
+<section class="cta-band reveal">
+  <h2>Ready to run your programs smarter?</h2>
+  <p>Register your organization today and start creating programs, activating products, and collaborating across teams and geographies.</p>
+  <button class="cta-white" data-go="register">Register Your Organization <i data-lucide="arrow-right"></i></button>
+</section>
+
+<footer class="footer">
+  <div class="fl"><span class="fm"><i data-lucide="folder-kanban"></i></span><span>© 2024 Platform Workspace</span></div>
+  <nav class="fr"><a data-go="signin">Sign In</a><a data-go="register">Register</a><a>Privacy</a><a>Terms</a></nav>
+</footer>
+</div><!-- /landingScreen -->
+
+<!-- ===== SIGN IN ===== -->
+<div class="authpage" id="signinScreen">
+  <div class="lg">
+    <div class="lg-form">
+      <div class="lg-inner">
+        <div class="lg-brand"><span class="lg-mk"><i data-lucide="sprout"></i></span><span class="lg-bt"><span class="l1">Platform</span><span class="l2">Workspace</span></span></div>
+        <h2 class="lg-h">Welcome back! 👋</h2>
+        <p class="lg-sub">Please login to access your account.</p>
+        <div class="lg-field">
+          <label>Select Role (Demo) <i data-lucide="info"></i></label>
+          <div class="lg-inp lg-select" id="roleSel">
+            <span class="lg-lead"><i data-lucide="shield"></i></span>
+            <span class="lg-selval">Super Admin</span>
+            <span class="lg-chev"><i data-lucide="chevron-down"></i></span>
+            <div class="lg-menu">
+              <div class="lg-opt" data-role="Super Admin" data-icon="shield"><i data-lucide="shield"></i>Super Admin</div>
+              <div class="lg-opt" data-role="Org Admin" data-icon="building-2"><i data-lucide="building-2"></i>Org Admin</div>
+              <div class="lg-opt" data-role="Regular User" data-icon="user"><i data-lucide="user"></i>Regular User</div>
+            </div>
+          </div>
+        </div>
+        <div class="lg-field">
+          <label>Email Address</label>
+          <div class="lg-inp"><span class="lg-lead"><i data-lucide="mail"></i></span><input type="email" placeholder="Type your email"></div>
+        </div>
+        <div class="lg-field">
+          <label>Password</label>
+          <div class="lg-inp"><span class="lg-lead"><i data-lucide="lock"></i></span><input type="password" placeholder="Type your password" id="lgPass"><span class="lg-eye" id="lgEye"><i data-lucide="eye-off"></i></span></div>
+        </div>
+        <a class="lg-forgot">Forgot Password?</a>
+        <button class="lg-btn" data-go="app">Log In</button>
+        <p class="lg-signup">Don't have an account? <a data-go="register">Sign Up</a></p>
+      </div>
+    </div>
+    <div class="lg-panel">
+      <span class="lg-glow g"></span><span class="lg-glow b"></span>
+      <h2>Manage your programs, seamlessly.</h2>
+      <p class="lgp-sub">Log in to create programs, activate products, and manage MoUs across teams and geographies.</p>
+      <div class="lg-art">
+        <div class="lg-chips">
+          <span class="lg-chip"><i data-lucide="package"></i>Product</span>
+          <span class="lg-chip c2"><i data-lucide="cpu"></i>Service</span>
+          <span class="lg-chip"><i data-lucide="user"></i>Member</span>
+        </div>
+        <div class="lg-card">
+          <div class="pg-head"><span class="cgd"></span><span class="pg-title">Q1 Research Initiative</span><span class="pg-badge">Active</span></div>
+          <div class="pg-row"><span class="pg-ic b"><i data-lucide="package"></i></span><span class="pg-name">Commons</span><span class="pg-tgl"></span></div>
+          <div class="pg-row d2"><span class="pg-ic g"><i data-lucide="map"></i></span><span class="pg-name">VI Mapping</span><span class="pg-tgl"></span></div>
+          <div class="pg-row d3"><span class="pg-ic p"><i data-lucide="database"></i></span><span class="pg-name">Data Platform</span><span class="pg-tgl"></span></div>
+          <div class="pg-foot"><span>Setup progress</span><span class="pg-pval">100%</span></div>
+          <div class="pg-bar"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGISTER (4-step) ===== -->
+<div class="authpage" id="registerScreen">
+  <div class="regcard">
+    <div class="regbar">
+      <div class="brand"><span class="mk"><i data-lucide="folder-kanban"></i></span><span class="bt"><span class="b1">Register Your Organization</span></span></div>
+      <button class="rclose" data-go="landing" title="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="reg-inner">
+    <div class="wsteps" id="regSteps"></div>
+    <div class="regstepcard">
+
+    <div class="wbody show" data-step="1">
+      <h4>Organization Details</h4><p class="wsub">Provide basic information about your organization.</p>
+      <div class="frow"><div class="field"><label>Organization Name <span class="req">*</span></label><div class="inp"><input placeholder="Enter organization name"></div></div><div class="field"><label>Organization Type <span class="req">*</span></label><div class="inp selw"><select><option>Select type</option><option>Non-Profit</option><option>Corporation</option><option>Government</option><option>Educational Institution</option></select><span class="cv"><i data-lucide="chevron-down"></i></span></div></div></div>
+      <div class="frow"><div class="field"><label>Registration Number <span class="req">*</span></label><div class="inp"><input placeholder="Official registration number"></div></div><div class="field"><label>Tax ID / VAT Number</label><div class="inp"><input placeholder="Tax identification number"></div></div></div>
+      <hr class="regdiv">
+      <div class="regsub">Registered Address</div>
+      <div class="frow"><div class="field"><label>Country <span class="req">*</span></label><div class="inp"><input placeholder="Country"></div></div><div class="field"><label>City <span class="req">*</span></label><div class="inp"><input placeholder="City"></div></div></div>
+      <div class="field"><label>Street Address <span class="req">*</span></label><div class="inp"><input placeholder="Full street address"></div></div>
+      <div class="frow"><div class="field"><label>Postal Code</label><div class="inp"><input placeholder="Postal / ZIP code"></div></div><div class="field"><label>Phone Number <span class="req">*</span></label><div class="inp"><input placeholder="+1 234 567 8900"></div></div></div>
+      <div class="field" style="margin-bottom:0"><label>Website (Optional)</label><div class="inp"><input placeholder="https://www.example.com"></div></div>
+    </div>
+
+    <div class="wbody" data-step="2">
+      <h4>Platform Administrator</h4><p class="wsub">This person will have full administrative access to manage the organization.</p>
+      <div class="frow"><div class="field"><label>First Name <span class="req">*</span></label><div class="inp"><input placeholder="First name"></div></div><div class="field"><label>Last Name <span class="req">*</span></label><div class="inp"><input placeholder="Last name"></div></div></div>
+      <div class="field"><label>Email Address <span class="req">*</span></label><div class="inp"><i data-lucide="mail"></i><input placeholder="admin@organization.com"></div><span class="fhelp">This will be used for login and important notifications</span></div>
+      <div class="field"><label>Phone Number <span class="req">*</span></label><div class="inp"><input placeholder="+1 234 567 8900"></div></div>
+      <div class="frow"><div class="field"><label>Job Title <span class="req">*</span></label><div class="inp"><input placeholder="e.g. IT Director"></div></div><div class="field"><label>Department</label><div class="inp"><input placeholder="e.g. Information Technology"></div></div></div>
+      <div class="infobox ib-blue">
+        <div class="ib-head"><i data-lucide="shield"></i>Administrator Responsibilities</div>
+        <ul class="ib-list">
+          <li>Create and manage programs</li>
+          <li>Activate products and map them to programs</li>
+          <li>Invite and manage organization users</li>
+          <li>Request API access and manage services</li>
+          <li>Review and accept MoUs</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wbody" data-step="3">
+      <h4>CEO / Director Information</h4><p class="wsub">Executive contact for official correspondence and MoU signatures.</p>
+      <div class="frow"><div class="field"><label>First Name <span class="req">*</span></label><div class="inp"><input placeholder="First name"></div></div><div class="field"><label>Last Name <span class="req">*</span></label><div class="inp"><input placeholder="Last name"></div></div></div>
+      <div class="field"><label>Email Address <span class="req">*</span></label><div class="inp"><i data-lucide="mail"></i><input placeholder="ceo@organization.com"></div></div>
+      <div class="field"><label>Phone Number <span class="req">*</span></label><div class="inp"><input placeholder="+1 234 567 8900"></div></div>
+      <div class="field"><label>Official Title <span class="req">*</span></label><div class="inp"><input placeholder="e.g. Chief Executive Officer, Executive Director"></div></div>
+      <div class="infobox ib-amber">
+        <div class="ib-head"><i data-lucide="file-text"></i><span><b>Important:</b> This information will be used for:</span></div>
+        <ul class="ib-list">
+          <li>MoU document generation and digital signatures</li>
+          <li>Official platform correspondence</li>
+          <li>Legal agreement notifications</li>
+          <li>Renewal and amendment requests</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wbody" data-step="4">
+      <h4>Terms &amp; Conditions</h4><p class="wsub">Please review and accept the platform terms to complete registration.</p>
+      <div class="termsbox">
+        <div class="tb-h">Platform Terms of Service</div>
+        <b>1. Acceptance of Terms</b><br>By registering your organization on this platform, you agree to be bound by these Terms of Service and all applicable laws and regulations.<br><br>
+        <b>2. Organization Responsibilities</b><br>Your organization is responsible for maintaining the confidentiality of account credentials, managing user access, and ensuring compliance with all MoU agreements.<br><br>
+        <b>3. Program &amp; Product Usage</b><br>Access to products and services is governed by program memberships and individual MoUs. Unauthorized sharing of credentials is prohibited.<br><br>
+        <b>4. Data Privacy &amp; Security</b><br>Data is collected and processed in accordance with our Privacy Policy.
+      </div>
+      <div class="policybox">
+        <div class="pb-h">Privacy Policy Summary</div>
+        <ul class="pb-list">
+          <li>We collect organization details, user information, and usage data</li>
+          <li>Data is used for platform operation, MoU generation, and service delivery</li>
+          <li>We do not sell or share your data with third parties without consent</li>
+          <li>You have the right to access, modify, or delete your organization data</li>
+          <li>Data is encrypted and stored securely with industry-standard practices</li>
+        </ul>
+      </div>
+      <label class="chk"><span class="cbox" data-cbox></span><span><b>I accept the Terms of Service</b><br>I confirm that I have read, understood, and agree to be bound by the Platform Terms of Service on behalf of my organization.</span></label>
+      <label class="chk"><span class="cbox" data-cbox></span><span><b>I accept the Privacy Policy</b><br>I acknowledge that I have reviewed the Privacy Policy and consent to the collection and processing of organization data as described.</span></label>
+      <div class="notebox"><b>Note:</b> Both declarations are mandatory to complete registration. You can review the full terms and privacy policy at any time from your account settings.</div>
+    </div>
+
+    </div><!-- /regstepcard -->
+    </div><!-- /reg-inner -->
+    <div class="reg-foot">
+      <div class="wnav">
+        <button class="btn btn-sec" id="regBack"><i data-lucide="arrow-left"></i>Back</button>
+        <span class="wcount" id="regCount">Step 1 of 4</span>
+        <button class="btn btn-solid" id="regNext">Continue <i data-lucide="arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WELCOME / REGISTRATION SUCCESS ===== -->
+<div class="authpage" id="welcomeScreen">
+  <div class="welcome">
+    <header class="wc-top">
+      <div class="wc-logo"><span class="wc-mk"><i data-lucide="building-2"></i></span><div class="wc-lt"><div class="t1">Welcome to Platform Workspace</div><div class="t2">Get started by creating or joining a program</div></div></div>
+    </header>
+    <div class="wc-body">
+      <h2 class="wc-h">Your Organization is Ready!</h2>
+      <p class="wc-sub">To start using the platform, you need to either create your first program or join an existing public program.</p>
+
+      <div class="wc-grid">
+        <div class="wc-card" data-open="createIntroModal">
+          <span class="wc-ic dark"><i data-lucide="plus"></i></span>
+          <div class="wc-ct">Create New Program</div>
+          <p class="wc-cd">Start a new program, map products and tools, and invite other organizations to collaborate.</p>
+          <span class="wc-link">Get Started <i data-lucide="arrow-right"></i></span>
+        </div>
+        <div class="wc-card" data-screen="browse">
+          <span class="wc-ic blue"><i data-lucide="users"></i></span>
+          <div class="wc-ct">Join Public Program</div>
+          <p class="wc-cd">Browse and join existing public programs created by other organizations.</p>
+          <span class="wc-link">Browse Programs <i data-lucide="arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="wc-help">
+        <div class="wc-ht">Need Help Getting Started?</div>
+        <p class="wc-hd">Contact our support team for assistance with program creation, product mapping, or any other questions.</p>
+        <div class="wc-hbtns"><button class="btn btn-sec" data-app="help">Contact Support</button><button class="btn btn-sec" data-app="help">View Documentation</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CREATE INTRO (modal) ===== -->
+<div class="modal-overlay" id="createIntroModal">
+  <div class="modal">
+    <button class="modal-x" data-modal-close title="Close"><i data-lucide="x"></i></button>
+    <h3 class="wcp-h">Create Your First Program</h3>
+    <p class="wcp-p">Programs are collections of products and services that organizations use to collaborate. You'll be able to make your program public or private, map products, and invite organizations.</p>
+    <div class="wc-steps">
+      <div class="wc-step"><span class="num">1</span><div><h4>Program Details</h4><p>Provide program name, description, and choose visibility (public or private)</p></div></div>
+      <div class="wc-step"><span class="num">2</span><div><h4>Map Products &amp; Services</h4><p>Select products/tools and specify purpose, locations, and timeframes</p></div></div>
+      <div class="wc-step"><span class="num">3</span><div><h4>Invite Organizations (Optional)</h4><p>For private programs, invite organizations from the list or by email</p></div></div>
+      <div class="wc-step"><span class="num">4</span><div><h4>Review &amp; Generate MoU</h4><p>Review all details, set MoU dates, and accept the agreement</p></div></div>
+    </div>
+    <button class="btn btn-solid btn-block" id="startProgBtn"><i data-lucide="plus"></i>Start Program Creation</button>
+  </div>
+</div>
+
+<!-- ===== BROWSE PUBLIC PROGRAMS (next screen) ===== -->
+<div class="authpage" id="browseScreen">
+  <div class="regcard">
+    <div class="regbar">
+      <span style="font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--ink)">Select the Program which you want to join</span>
+      <button class="rclose" data-screen="welcome" title="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="reg-inner" style="max-width:1020px">
+      <div class="wc-search" style="margin-bottom:20px"><i data-lucide="search"></i><input id="wcSearch" placeholder="Search programs by name, category, or description…"></div>
+      <div class="wc-pgrid" id="wcProgList"></div>
+      <div class="wc-empty hidden" id="wcEmpty"><i data-lucide="search"></i><h4>No programs found</h4><p>Try adjusting your search or create your own program instead</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROGRAM CREATION (onboarding · full screen) ===== -->
+<div class="authpage" id="createProgramScreen">
+  <div class="regcard">
+    <div class="regbar">
+      <div class="brand"><span class="mk"><i data-lucide="folder-kanban"></i></span><span class="bt"><span class="b1">Create New Program</span><span class="b2">Program Management</span></span></div>
+      <button class="rclose" id="cpClose" title="Back to options"><i data-lucide="x"></i></button>
+    </div>
+    <div class="reg-inner">
+      <div class="wsteps" id="cpSteps"></div>
+      <div class="regstepcard">
+        <div class="wbody show" data-step="1">
+          <h4>Program Details</h4><p class="wsub">Provide basic information about your program.</p>
+          <div class="field"><label>Program Name <span class="req">*</span></label><div class="inp"><input placeholder="Enter program name"></div></div>
+          <div class="field"><label>Description <span class="req">*</span></label><div class="inp tall"><textarea placeholder="Describe the purpose and goals of this program"></textarea></div></div>
+          <label style="font-size:13px;font-weight:700;color:var(--ink);display:block;margin-bottom:10px">Program Visibility <span class="req">*</span></label>
+          <div class="vis-grid">
+            <div class="vis-card on"><div class="vh"><i data-lucide="globe"></i>Public Program</div><p>Visible to all organizations. Any organization can request to join.</p></div>
+            <div class="vis-card"><div class="vh"><i data-lucide="lock"></i>Private Program</div><p>Only visible to creator and invited organizations.</p></div>
+          </div>
+          <div class="field"><label>Category</label><div class="inp selw"><select><option>Select category</option><option>Environment</option><option>Education</option><option>Healthcare</option><option>Conservation</option><option>Research</option><option>Development</option></select><span class="cv"><i data-lucide="chevron-down"></i></span></div></div>
+        </div>
+        <div class="wbody" data-step="2">
+          <h4>Map Products &amp; Tools</h4><p class="wsub">Select products for this program and specify their purpose, locations, and timeframes.</p>
+          <div id="cpMappedList" style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px"></div>
+          <div class="avail-box"><div class="al">Available Products</div><div class="prod-grid">
+            <div class="prod-pick"><div><div class="pn">Commons</div><div class="pc">Data Management</div></div><span class="pk"><i data-lucide="plus"></i></span></div>
+            <div class="prod-pick"><div><div class="pn">VI Mapping</div><div class="pc">GIS &amp; Mapping</div></div><span class="pk"><i data-lucide="plus"></i></span></div>
+            <div class="prod-pick"><div><div class="pn">GEET</div><div class="pc">Analytics</div></div><span class="pk"><i data-lucide="plus"></i></span></div>
+            <div class="prod-pick"><div><div class="pn">Form Builder</div><div class="pc">Data Collection</div></div><span class="pk"><i data-lucide="plus"></i></span></div>
+            <div class="prod-pick"><div><div class="pn">Data Platform</div><div class="pc">Data Management</div></div><span class="pk"><i data-lucide="plus"></i></span></div>
+            <div class="prod-pick"><div><div class="pn">Training Management</div><div class="pc">Education</div></div><span class="pk"><i data-lucide="plus"></i></span></div>
+            <div class="prod-pick"><div><div class="pn">CLART</div><div class="pc">Reporting</div></div><span class="pk"><i data-lucide="plus"></i></span></div>
+            <div class="prod-pick"><div><div class="pn">Analytics Pro</div><div class="pc">Analytics</div></div><span class="pk"><i data-lucide="plus"></i></span></div>
+          </div></div>
+        </div>
+        <div class="wbody" data-step="3">
+          <h4>Invite Organizations</h4><p class="wsub">Invite organizations to participate in this program.</p>
+          <div class="cp-note">This is a public program. You can optionally invite organizations, but others can also request to join.</div>
+          <div id="cpInviteList" style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px"></div>
+          <button class="btn btn-sec btn-block" id="cpAddOrg"><i data-lucide="plus"></i>Invite Organization</button>
+        </div>
+        <div class="wbody" data-step="4">
+          <h4>Review &amp; MoU Details</h4><p class="wsub">Review program details and set the MoU dates.</p>
+          <div class="sum-box"><div class="sl">Program Summary</div>
+            <div class="sum-row"><span>Name:</span></div>
+            <div class="sum-row"><span>Description:</span></div>
+            <div class="sum-row"><span>Visibility:</span> <b>PUBLIC</b></div>
+            <div class="sum-row"><span>Category:</span> <b>Not specified</b></div>
+          </div>
+          <div class="sum-box"><div class="sl">Mapped Products (0)</div></div>
+          <div class="frow"><div class="field"><label>Start Date <span class="req">*</span></label><div class="inp"><i data-lucide="calendar"></i><input placeholder="MM / DD / YYYY"></div></div><div class="field"><label>End Date <span class="req">*</span></label><div class="inp"><i data-lucide="calendar"></i><input placeholder="MM / DD / YYYY"></div></div></div>
+          <div class="field"><label>Additional Terms (Optional)</label><div class="inp tall"><textarea placeholder="Any additional terms or conditions for this program"></textarea></div></div>
+          <div class="mou-box"><div class="mh">MoU Acceptance</div><p>By creating this program, you confirm that you have reviewed all details and accept the Memorandum of Understanding for the specified period.</p><label class="chk" style="margin:0"><span class="cbox" data-cbox></span><span>I confirm that I have authority to create this program on behalf of my organization and accept the MoU terms.</span></label></div>
+        </div>
+      </div>
+    </div>
+    <div class="reg-foot"><div class="wnav">
+      <button class="btn btn-sec" id="cpBack"><i data-lucide="arrow-left"></i>Back</button>
+      <span class="wcount" id="cpCount">Step 1 of 4</span>
+      <button class="btn btn-solid" id="cpNext">Continue <i data-lucide="arrow-right"></i></button>
+    </div></div>
+  </div>
+</div>
+
+<!-- ===== MAP PRODUCT (modal · step 2) ===== -->
+<div class="modal-overlay" id="mapProductModal">
+  <div class="modal" style="max-width:620px">
+    <button class="modal-x" data-modal-close title="Close"><i data-lucide="x"></i></button>
+    <h3 class="wcp-h" id="mpTitle">Map Product</h3>
+    <div class="field" style="margin-top:16px"><label>Purpose <span class="req">*</span></label><div class="inp tall"><textarea id="mpPurpose" placeholder="Describe the purpose of using this product"></textarea></div></div>
+    <div class="field">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px"><label style="margin:0">Locations <span class="req">*</span></label><button class="btn btn-sec" id="mpAddLoc" style="height:34px;padding:0 13px;font-size:13px;border-radius:9px"><i data-lucide="plus"></i>Add Location</button></div>
+      <div id="mpLocList" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div>
+      <span style="font-size:12px;color:var(--muted-2);margin-top:8px;display:block">Add all locations where this product will be used</span>
+    </div>
+    <div class="jp-btns" style="margin-top:22px"><button class="btn btn-sec" data-modal-close>Cancel</button><button class="btn btn-solid" id="mpAdd" disabled>Add Product</button></div>
+  </div>
+</div>
+
+<!-- ===== INVITE ORGANIZATION (modal · step 3) ===== -->
+<div class="modal-overlay" id="inviteOrgModal">
+  <div class="modal" style="max-width:600px">
+    <button class="modal-x" data-modal-close title="Close"><i data-lucide="x"></i></button>
+    <h3 class="wcp-h">Invite Organization</h3>
+    <div class="io-tabs">
+      <button class="io-tab on" data-iotab="existing">Existing Organization</button>
+      <button class="io-tab" data-iotab="new">New Organization</button>
+    </div>
+    <div id="ioExisting" class="io-body">
+      <label style="font-size:13px;font-weight:700;color:var(--ink);display:block;margin-bottom:9px">Select Organizations</label>
+      <div class="io-search"><i data-lucide="search"></i><input id="ioSearch" placeholder="Search organizations…"></div>
+      <div class="io-list" id="ioList">
+        <div class="io-org" data-n="Global Foundation" data-e="admin@globalfoundation.org"><span class="io-ck"></span><div><div class="io-on">Global Foundation</div><div class="io-oe">admin@globalfoundation.org</div></div></div>
+        <div class="io-org" data-n="EcoPartners" data-e="admin@ecopartners.org"><span class="io-ck"></span><div><div class="io-on">EcoPartners</div><div class="io-oe">admin@ecopartners.org</div></div></div>
+        <div class="io-org" data-n="Tech Alliance" data-e="admin@techalliance.org"><span class="io-ck"></span><div><div class="io-on">Tech Alliance</div><div class="io-oe">admin@techalliance.org</div></div></div>
+        <div class="io-org" data-n="Health Collaborative" data-e="admin@healthcollab.org"><span class="io-ck"></span><div><div class="io-on">Health Collaborative</div><div class="io-oe">admin@healthcollab.org</div></div></div>
+      </div>
+      <div class="io-empty hidden" id="ioListEmpty">No organizations found</div>
+    </div>
+    <div id="ioNew" class="io-body hidden">
+      <div class="field"><label>Organization Name</label><div class="inp"><input id="ioName" placeholder="Enter organization name"></div></div>
+      <div class="field" style="margin-bottom:0"><label>Admin Email</label><div class="inp"><input id="ioEmail" placeholder="admin@organization.com"></div><span style="font-size:12px;color:var(--muted-2);margin-top:6px;display:block">An invitation will be sent to this email</span></div>
+    </div>
+    <div class="jp-btns" style="margin-top:22px"><button class="btn btn-sec" data-modal-close>Cancel</button><button class="btn btn-solid" id="ioSend" disabled>Send Invitation</button></div>
+  </div>
+</div>
+
+<!-- ===== JOIN PROGRAM (onboarding · full screen) ===== -->
+<div class="authpage" id="joinProgramScreen">
+  <div class="regcard">
+    <div class="regbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="rclose" id="jpBack" title="Back"><i data-lucide="arrow-left"></i></button>
+        <span class="b1" style="font-size:17px;font-weight:800;color:var(--ink)">Join Program</span>
+      </div>
+    </div>
+    <div class="reg-inner" style="max-width:900px">
+      <div class="jp-card">
+        <div class="jp-head">
+          <div class="jp-h-left"><span class="jp-globe"><i data-lucide="globe"></i></span><div><h2 id="jpName"></h2><p class="jp-desc" id="jpDesc"></p></div></div>
+          <span class="jp-pub">PUBLIC PROGRAM</span>
+        </div>
+        <div class="jp-grid">
+          <div><div class="jp-lbl">Category</div><span class="pp-cat" id="jpCat"></span></div>
+          <div><div class="jp-lbl">Organizations</div><div class="jp-v"><i data-lucide="building-2"></i><span id="jpOrgs"></span></div></div>
+          <div><div class="jp-lbl">Start Date</div><div class="jp-v" id="jpDate"></div></div>
+        </div>
+        <div class="jp-sec"><h3>Products &amp; Services</h3><div class="jp-chips" id="jpProducts"></div></div>
+        <div class="jp-sec"><h3>Active Locations</h3><div class="jp-chips" id="jpLocations"></div></div>
+        <div class="jp-sec last"><h3>Member Organizations</h3><div id="jpMembers"></div></div>
+      </div>
+      <div class="jp-card">
+        <h3 class="jp-ct">Join This Program?</h3>
+        <p class="jp-cp">By joining this program, your organization will gain access to all mapped products and services. You'll be able to collaborate with other member organizations and utilize the program resources according to the MoU terms.</p>
+        <div class="jp-next">
+          <h4>What happens next?</h4>
+          <div class="jp-ni"><i data-lucide="circle-check"></i><span>Your organization will be added as a program member</span></div>
+          <div class="jp-ni"><i data-lucide="circle-check"></i><span>You'll gain access to all program products and services</span></div>
+          <div class="jp-ni"><i data-lucide="circle-check"></i><span>MoU agreement will be generated for review and acceptance</span></div>
+          <div class="jp-ni"><i data-lucide="circle-check"></i><span>Program details will appear in your dashboard</span></div>
+        </div>
+        <div class="jp-btns">
+          <button class="btn btn-sec" id="jpCancel">Cancel</button>
+          <button class="btn btn-solid" id="jpJoin"><i data-lucide="users"></i>Join Program</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+if(window.lucide)lucide.createIcons();
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  function draw(){if(window.lucide){try{lucide.createIcons()}catch(e){}}}
+
+  /* scroll reveal */
+  var els=$$('.reveal');
+  if('IntersectionObserver'in window){
+    var obs=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){obs.observe(e)});
+  }else{els.forEach(function(e){e.classList.add('in')})}
+
+  /* router */
+  var landing=$('#landingScreen'),signin=$('#signinScreen'),register=$('#registerScreen'),welcome=$('#welcomeScreen'),browse=$('#browseScreen'),createprog=$('#createProgramScreen'),joinprog=$('#joinProgramScreen');
+  function show(n){
+    landing.style.display=n==='landing'?'':'none';
+    signin.classList.toggle('show',n==='signin');
+    register.classList.toggle('show',n==='register');
+    welcome.classList.toggle('show',n==='welcome');
+    browse.classList.toggle('show',n==='browse');
+    createprog.classList.toggle('show',n==='createprogram');
+    joinprog.classList.toggle('show',n==='joinprogram');
+    window.scrollTo(0,0);
+    if(n==='register')reg.reset();
+    if(n==='browse')renderProg('');
+    if(n==='createprogram'){cp.reset();resetMapped()}
+    draw();
+  }
+  function goApp(h){window.location.href='FES-Platform-Complete-Flow.html#'+(h||'home')}
+  $$('[data-go]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var g=b.getAttribute('data-go');if(g==='signin')window.location.href='login.html';else if(g==='register'||g==='app')window.location.href='login.html#register';else show(g)})});
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-app]');if(b)goApp(b.getAttribute('data-app'))});
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-screen]');if(b)show(b.getAttribute('data-screen'))});
+  /* modals */
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b){var m=$('#'+b.getAttribute('data-open'));if(m){m.classList.add('show');draw()}}});
+  document.addEventListener('click',function(e){if(e.target.closest('[data-modal-close]')){var o=e.target.closest('.modal-overlay');if(o)o.classList.remove('show');return}if(e.target.classList&&e.target.classList.contains('modal-overlay'))e.target.classList.remove('show')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')$$('.modal-overlay.show').forEach(function(o){o.classList.remove('show')})});
+
+  /* checkboxes */
+  document.addEventListener('click',function(e){var c=e.target.closest('[data-cbox]');if(c)c.classList.toggle('on')});
+
+  /* login: role dropdown */
+  var rs=$('#roleSel');
+  if(rs){
+    rs.addEventListener('click',function(e){if(e.target.closest('.lg-opt'))return;rs.classList.toggle('open')});
+    $$('.lg-opt',rs).forEach(function(o){o.addEventListener('click',function(){$('.lg-selval',rs).textContent=o.getAttribute('data-role');$('.lg-lead',rs).innerHTML='<i data-lucide="'+o.getAttribute('data-icon')+'"></i>';rs.classList.remove('open');draw()})});
+    document.addEventListener('click',function(e){if(!rs.contains(e.target))rs.classList.remove('open')});
+  }
+  /* login: password visibility */
+  var eye=$('#lgEye'),pass=$('#lgPass');
+  if(eye&&pass){eye.addEventListener('click',function(){var s=pass.type==='password';pass.type=s?'text':'password';eye.innerHTML=s?'<i data-lucide="eye"></i>':'<i data-lucide="eye-off"></i>';draw()})}
+
+  /* register wizard */
+  var STEPS=[{i:'building-2',l:'Organization'},{i:'user',l:'Administrator'},{i:'shield',l:'CEO / Director'},{i:'file-text',l:'Terms'}];
+  var reg=(function(){
+    var cur=1,total=4;
+    function stepper(){
+      $('#regSteps').innerHTML=STEPS.map(function(s,idx){
+        var num=idx+1,cls=cur>num?'done':cur===num?'active':'';
+        var node='<div class="wstep '+cls+'"><div class="wdot">'+(cur>num?'<i data-lucide="check"></i>':'<i data-lucide="'+s.i+'"></i>')+'</div><div class="wlabel">'+s.l+'</div></div>';
+        return node+(idx<STEPS.length-1?'<div class="wbar '+(cur>num?'done':'')+'"></div>':'');
+      }).join('');
+    }
+    function render(){
+      $$('#registerScreen .wbody').forEach(function(b){b.classList.toggle('show',+b.getAttribute('data-step')===cur)});
+      $('#regCount').textContent='Step '+cur+' of '+total;
+      $('#regNext').innerHTML=cur===total?'Complete Registration <i data-lucide="check"></i>':'Continue <i data-lucide="arrow-right"></i>';
+      $('#regBack').style.visibility=cur===1?'hidden':'visible';
+      stepper();draw();
+    }
+    $('#regNext').addEventListener('click',function(){if(cur<total){cur++;render()}else{show('welcome')}});
+    $('#regBack').addEventListener('click',function(){if(cur>1){cur--;render()}});
+    return {reset:function(){cur=1;render()},render:render};
+  })();
+  reg.render();
+
+  /* welcome / first-time-user flow */
+  function ic(n){return '<i data-lucide="'+n+'"></i>'}
+  var PUBLIC_PROGRAMS=[
+    {id:1,name:'Global Climate Action Initiative',description:'Collaborative program for climate data collection and analysis',organizations:12,products:['Commons','VI Mapping','Data Platform'],category:'Environment',locations:['New York','London','Tokyo'],startDate:'2024-01-15',memberOrgs:['Global Environmental Network','Climate Research Institute','EcoData Foundation']},
+    {id:2,name:'Education Access Program',description:'Supporting educational initiatives in underserved communities',organizations:8,products:['Training Management','CLART','Form Builder'],category:'Education',locations:['Mumbai','Delhi','Bangalore'],startDate:'2024-02-01',memberOrgs:['Education Alliance','Learning Foundation','Tech for Schools']},
+    {id:3,name:'Healthcare Data Collaboration',description:'Secure healthcare data sharing and analytics platform',organizations:15,products:['Data Platform','Commons','Analytics Pro'],category:'Healthcare',locations:['Boston','Singapore','Berlin'],startDate:'2024-01-10',memberOrgs:['Global Health Network','Medical Data Consortium','Healthcare Analytics Group']},
+    {id:4,name:'Species Conservation Network',description:'Wildlife tracking and conservation efforts coordination',organizations:6,products:['VI Mapping','Commons','Form Builder'],category:'Conservation',locations:['Kenya','Tanzania','Costa Rica'],startDate:'2024-03-01',memberOrgs:['Wildlife Protection Fund','Conservation International','Nature Trust']}
+  ];
+  function ppCard(p){return '<div class="pp-card"><div class="pp-top"><span class="pp-pub">'+ic('globe')+'PUBLIC</span><span class="pp-cat">'+p.category+'</span></div><div class="pp-name">'+p.name+'</div><p class="pp-desc">'+p.description+'</p><div class="pp-meta"><span class="m">'+ic('building-2')+p.organizations+' organizations</span><span class="m">'+ic('package')+p.products.length+' products</span></div><div class="pp-plabel">Products Included:</div><div class="pp-tags">'+p.products.map(function(t){return '<span class="pp-tag">'+t+'</span>'}).join('')+'</div><button class="btn btn-solid pp-join" data-join="'+p.id+'">'+ic('users')+'Join Program</button></div>'}
+  function renderProg(q){q=(q||'').toLowerCase();var l=PUBLIC_PROGRAMS.filter(function(p){return p.name.toLowerCase().indexOf(q)>=0||p.description.toLowerCase().indexOf(q)>=0||p.category.toLowerCase().indexOf(q)>=0});var g=$('#wcProgList');if(!g)return;g.innerHTML=l.map(ppCard).join('');g.classList.toggle('hidden',l.length===0);$('#wcEmpty').classList.toggle('hidden',l.length>0);draw()}
+  var wcs=$('#wcSearch');if(wcs)wcs.addEventListener('input',function(){renderProg(wcs.value)});
+  renderProg('');
+
+  /* onboarding: create-program wizard (must finish before dashboard) */
+  var CP_STEPS=[{i:'file-text',l:'Program\nDetails'},{i:'package',l:'Map\nProducts'},{i:'users',l:'Invite\nOrganizations'},{i:'file-check',l:'Review\n& MoU'}];
+  var cp=(function(){
+    var cur=1,total=4;
+    function stepper(){$('#cpSteps').innerHTML=CP_STEPS.map(function(s,idx){var num=idx+1,cls=cur>num?'done':cur===num?'active':'';return '<div class="wstep '+cls+'"><div class="wdot">'+(cur>num?ic('check'):ic(s.i))+'</div><div class="wlabel">'+s.l+'</div></div>'+(idx<CP_STEPS.length-1?'<div class="wbar '+(cur>num?'done':'')+'"></div>':'')}).join('')}
+    function render(){$$('#createProgramScreen .wbody').forEach(function(b){b.classList.toggle('show',+b.getAttribute('data-step')===cur)});$('#cpCount').textContent='Step '+cur+' of '+total;$('#cpNext').innerHTML=cur===total?'Create Program '+ic('check'):'Continue '+ic('arrow-right');$('#cpBack').style.visibility=cur===1?'hidden':'visible';stepper();draw()}
+    $('#cpNext').addEventListener('click',function(){if(cur<total){cur++;render()}else{goApp('home')}});
+    $('#cpBack').addEventListener('click',function(){if(cur>1){cur--;render()}});
+    return {reset:function(){cur=1;render()},render:render};
+  })();
+  cp.render();
+  var spb=$('#startProgBtn');if(spb)spb.addEventListener('click',function(){var m=$('#createIntroModal');if(m)m.classList.remove('show');show('createprogram')});
+  var cpc=$('#cpClose');if(cpc)cpc.addEventListener('click',function(){show('welcome')});
+  var cpAdd=$('#cpAddOrg');if(cpAdd)cpAdd.addEventListener('click',function(){ioOpen()});
+  function ioState(t){$('#ioExisting').classList.toggle('hidden',t!=='existing');$('#ioNew').classList.toggle('hidden',t!=='new');$$('#inviteOrgModal .io-tab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-iotab')===t)});ioValidate();draw()}
+  function ioValidate(){var ex=!$('#ioExisting').classList.contains('hidden');var ok=ex?$$('#ioList .io-org.on').length>0:($('#ioName').value.trim()&&$('#ioEmail').value.trim());$('#ioSend').disabled=!ok}
+  function ioOpen(){$$('#ioList .io-org').forEach(function(o){o.classList.remove('on');o.classList.remove('hidden')});$('#ioSearch').value='';$('#ioListEmpty').classList.add('hidden');$('#ioName').value='';$('#ioEmail').value='';ioState('existing');$('#inviteOrgModal').classList.add('show');draw()}
+  function ioAppendRow(nm,em,isNew){var row=document.createElement('div');row.className='cp-orow';row.innerHTML='<div><div class="on1">'+nm+'</div><div class="oe">'+em+'</div>'+(isNew?'<span class="tag blue" style="margin-top:6px;display:inline-block">New Invitation</span>':'<span class="tag" style="margin-top:6px;display:inline-block">Existing Organization</span>')+'</div><span class="rowrm">Remove</span>';$('#cpInviteList').appendChild(row)}
+  $$('#inviteOrgModal .io-tab').forEach(function(b){b.addEventListener('click',function(){ioState(b.getAttribute('data-iotab'))})});
+  document.addEventListener('click',function(e){var o=e.target.closest('#ioList .io-org');if(o){o.classList.toggle('on');ioValidate();draw()}});
+  var ioS=$('#ioSearch');if(ioS)ioS.addEventListener('input',function(){var q=ioS.value.toLowerCase();var any=false;$$('#ioList .io-org').forEach(function(o){var m=(o.getAttribute('data-n')+' '+o.getAttribute('data-e')).toLowerCase().indexOf(q)>=0;o.classList.toggle('hidden',!m);if(m)any=true});$('#ioListEmpty').classList.toggle('hidden',any)});
+  $('#inviteOrgModal').addEventListener('input',ioValidate);
+  $('#ioSend').addEventListener('click',function(){
+    if($('#ioSend').disabled)return;
+    var isNew=$('#ioExisting').classList.contains('hidden');
+    if(!isNew){$$('#ioList .io-org.on').forEach(function(o){ioAppendRow(o.getAttribute('data-n'),o.getAttribute('data-e'),false)})}
+    else{ioAppendRow($('#ioName').value.trim(),$('#ioEmail').value.trim(),true)}
+    $('#inviteOrgModal').classList.remove('show');draw();
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.classList&&e.target.classList.contains('rowrm')){var r=e.target.closest('.cp-orow');if(r)r.remove();return}
+    var v=e.target.closest('#createProgramScreen .vis-card');if(v){$$('.vis-card',v.parentNode).forEach(function(x){x.classList.remove('on')});v.classList.add('on')}
+    var pp=e.target.closest('.prod-pick');if(pp)openMapProduct(pp);
+  });
+
+  /* map-product modal (create wizard · step 2) */
+  var mpCurrent=null;
+  function mpLocRow(rm){return '<div class="mp-loc"><span class="mp-pin">'+ic('map-pin')+'</span><input placeholder="Enter location (e.g., Headquarters - New York)">'+(rm?'<span class="mp-rm" data-mp-rm>'+ic('x')+'</span>':'')+'</div>'}
+  function mpValidate(){var pur=$('#mpPurpose').value.trim();var anyLoc=$$('#mpLocList input').some(function(i){return i.value.trim()});$('#mpAdd').disabled=!(pur&&anyLoc)}
+  function openMapProduct(el){mpCurrent=el;$('#mpTitle').textContent='Map Product: '+el.querySelector('.pn').textContent;$('#mpPurpose').value='';$('#mpLocList').innerHTML=mpLocRow(false);$('#mapProductModal').classList.add('show');mpValidate();draw()}
+  $('#mpAddLoc').addEventListener('click',function(){$('#mpLocList').insertAdjacentHTML('beforeend',mpLocRow(true));draw();mpValidate()});
+  $('#mapProductModal').addEventListener('input',mpValidate);
+  document.addEventListener('click',function(e){var rm=e.target.closest('[data-mp-rm]');if(rm){rm.closest('.mp-loc').remove();mpValidate()}});
+  $('#mpAdd').addEventListener('click',function(){
+    if($('#mpAdd').disabled||!mpCurrent)return;
+    var pur=$('#mpPurpose').value.trim();
+    var locs=$$('#mpLocList input').map(function(i){return i.value.trim()}).filter(Boolean);
+    var name=mpCurrent.querySelector('.pn').textContent,cat=mpCurrent.querySelector('.pc').textContent;
+    var card=document.createElement('div');card.className='mapped';
+    card.innerHTML='<span class="mp-x" data-unmap>'+ic('x')+'</span><div class="mn">'+name+'</div><div class="mc">'+cat+'</div><div class="mrow"><div><span>Purpose:</span> <b>'+pur+'</b></div><div><span>Locations:</span> <b>'+locs.join(', ')+'</b></div></div>';
+    $('#cpMappedList').appendChild(card);
+    mpCurrent.classList.add('hidden');
+    $('#mapProductModal').classList.remove('show');draw();
+  });
+  document.addEventListener('click',function(e){var u=e.target.closest('[data-unmap]');if(u){var c=u.closest('.mapped');var nm=c.querySelector('.mn').textContent;c.remove();var t=$$('#createProgramScreen .prod-pick').filter(function(x){return x.querySelector('.pn').textContent===nm})[0];if(t)t.classList.remove('hidden');draw()}});
+  function resetMapped(){var l=$('#cpMappedList');if(l)l.innerHTML='';$$('#createProgramScreen .prod-pick').forEach(function(t){t.classList.remove('hidden')})}
+
+  /* onboarding: join public program */
+  function showJoin(id){
+    var p=null;for(var k=0;k<PUBLIC_PROGRAMS.length;k++){if(PUBLIC_PROGRAMS[k].id==id){p=PUBLIC_PROGRAMS[k];break}}
+    if(!p)return;
+    $('#jpName').textContent=p.name;$('#jpDesc').textContent=p.description;
+    $('#jpCat').textContent=p.category;$('#jpOrgs').textContent=p.organizations+' members';$('#jpDate').textContent=p.startDate;
+    $('#jpProducts').innerHTML=p.products.map(function(x){return '<span class="jp-chip">'+ic('package')+x+'</span>'}).join('');
+    $('#jpLocations').innerHTML=p.locations.map(function(x){return '<span class="jp-chip">'+ic('map-pin')+x+'</span>'}).join('');
+    var mem=p.memberOrgs.map(function(x){return '<div class="jp-member">'+ic('building-2')+'<span>'+x+'</span></div>'}).join('');
+    if(p.organizations>p.memberOrgs.length)mem+='<div class="jp-more">+ '+(p.organizations-p.memberOrgs.length)+' more organizations</div>';
+    $('#jpMembers').innerHTML=mem;
+    var jb=$('#jpJoin');jb.disabled=false;jb.innerHTML=ic('users')+'Join Program';
+    show('joinprogram');
+  }
+  function backToJoin(){show('browse')}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-join]');if(b)showJoin(b.getAttribute('data-join'))});
+  var jpb=$('#jpBack');if(jpb)jpb.addEventListener('click',backToJoin);
+  var jpc=$('#jpCancel');if(jpc)jpc.addEventListener('click',backToJoin);
+  var jpj=$('#jpJoin');if(jpj)jpj.addEventListener('click',function(){if(jpj.disabled)return;jpj.disabled=true;jpj.innerHTML='<span class="jp-spin"></span>Joining Program…';draw();setTimeout(function(){goApp('home')},1500)});
+})();
+</script>
+</body>
+</html>
