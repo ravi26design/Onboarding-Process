@@ -3030,6 +3030,7 @@ function openProgram(name){
   var pde=$('#programDetail');if(pde)pde.classList.remove('editing');
   var _prole='';try{_prole=localStorage.getItem('fesRole')||''}catch(e){}
   var _peb=$('#pdEditBtn');if(_peb)_peb.style.display=(_prole==='Regular User')?'none':'';
+  var _ru=(_prole==='Regular User');$$('.pd-navitem').forEach(function(b){var t=b.getAttribute('data-pdtab');if(t==='orgs'||t==='settings')b.style.display=_ru?'none':''});
   pdTab('overview');go('program-detail');
 }
 $$('[data-pdtab]').forEach(function(b){b.addEventListener('click',function(){pdTab(b.getAttribute('data-pdtab'))})});
